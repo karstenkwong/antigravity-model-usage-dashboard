@@ -1,0 +1,13 @@
+{
+  "name": "model-usage-dashboard",
+  "displayName": "模型用量監控儀表板",
+  "version": "1.0.0",
+  "description": "即時監控與分析 Antigravity 中各 AI 模型的請求次數、Input/Output Token 消耗、延遲時間與預估花費，支援側邊欄與全頁互動式圖表儀表板、自動用量攔截器與 CSV/JSON 匯出。",
+  "logo": "assets/logo.svg",
+  "author": "Antigravity Plugin Developer",
+  "suggestedPrompts": [
+    "開啟模型用量監控儀表板",
+    "分析過去 7 天各 AI 模型的 Token 消耗與費用佔比",
+    "記錄一筆測試的模型用量並查看今日每小時趨勢"
+  ]
+}
