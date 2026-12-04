@@ -321,6 +321,7 @@ export function computeDashboardPayload(store, options = {}) {
       liveCount: store.countEvents('live'),
       mockCount: store.countEvents('mock'),
       dbPath: store.dbPath,
+      language: store.getMeta('ui_language') || 'en',
       generatedAt: new Date(nowMs).toISOString(),
     },
   };

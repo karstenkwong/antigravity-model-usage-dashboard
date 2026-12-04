@@ -1,9 +1,268 @@
-// 注意：本檔案在建置時與官方 @modelcontextprotocol/ext-apps SDK 同處於一個 ES Module 作用域中，
-// 因此 __MCP_SDK__ (App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts) 與全域 Chart 皆已就緒。
+// Bundled with @modelcontextprotocol/ext-apps SDK (__MCP_SDK__) and Chart.js 4 (global Chart).
 
 const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = __MCP_SDK__;
 
+// ---------------- Internationalization (Default: English, One-click toggle to Traditional Chinese) ----------------
+const I18N = {
+  en: {
+    docTitle: 'Antigravity Model Usage Dashboard',
+    appTitle: 'Model Usage Dashboard',
+    statusConnecting: 'Connecting...',
+    statusConnected: 'Antigravity MCP Connected',
+    statusPreview: 'Standalone Preview',
+    loadingStats: 'Loading usage metrics...',
+    metaSummary: ({ live, mock, start, end }) => `Live ${live} · Mock ${mock} · Range ${start} ~ ${end}`,
+    dbPathStandalone: 'In-memory standalone preview mode',
+    btnInjectSample: '+ Log Sample',
+    btnInjectSampleTitle: 'Record a live test event via Usage Logger Middleware',
+    btnManageData: 'Data & Pricing',
+    btnManageDataTitle: 'Manage mock data and view pricing catalog',
+    btnThemeToggle: 'Theme',
+    btnThemeToggleTitle: 'Toggle light / dark theme',
+    btnRefresh: 'Refresh',
+    rangeToday: 'Today',
+    range7d: 'Last 7 Days',
+    range30d: 'Last 30 Days',
+    rangeCustom: 'Custom',
+    dateTo: 'to',
+    btnApply: 'Apply',
+    sourceAll: 'All Data',
+    sourceLive: 'Live Only',
+    sourceMock: 'Mock Data',
+    modelsLabel: 'Models:',
+    allModelsChip: 'All Models',
+    kpiRequestsLabel: 'Total Requests',
+    kpiSuccessRateLabel: 'Success Rate:',
+    activeModelsText: ({ count }) => `${count} active ${count === 1 ? 'model' : 'models'}`,
+    kpiTokensLabel: 'Total Tokens',
+    labelInput: 'Input',
+    labelOutput: 'Output',
+    kpiCostLabel: 'Estimated Cost (USD)',
+    kpiAvgCostLabel: 'Avg / req:',
+    kpiLatencyLabel: 'Average Latency',
+    kpiLatencySub: 'End-to-end input & output duration',
+    deltaSuffix: 'vs prev',
+    donutTitle: 'Model Distribution',
+    donutSubtitle: 'Request share and token share across models',
+    metricTokenShare: 'Token Share',
+    metricRequestShare: 'Request Share',
+    donutEmpty: 'No model distribution data available',
+    unitReq: 'reqs',
+    barTitle: 'Input vs. Output Tokens by Model',
+    barSubtitle: 'Grouped comparison of input and output token usage',
+    dsInputTokens: 'Input Tokens',
+    dsOutputTokens: 'Output Tokens',
+    breakdownTableTitle: 'Model Usage Breakdown',
+    breakdownTableSubtitle: 'Aggregated model metrics sorted by total token consumption',
+    breakdownEmpty: 'No model usage records match the current filters',
+    colModel: 'Model',
+    colProvider: 'Provider',
+    colRequests: 'Requests',
+    colReqShare: 'Req Share',
+    colInputTokens: 'Input Tokens',
+    colOutputTokens: 'Output Tokens',
+    colTotalTokens: 'Total Tokens',
+    colTokenShare: 'Token Share',
+    colAvgLatency: 'Avg Latency',
+    colEstCostUsd: 'Est. Cost (USD)',
+    trendTitle: 'Usage Trend',
+    trendSubtitleDefault: 'Hourly / daily token usage and API request trends',
+    trendSubtitleFmt: ({ gran, metric, mode }) => `Viewing: ${gran} ${metric} (${mode})`,
+    granAuto: 'Auto',
+    granHour: 'Hourly',
+    granDay: 'Daily',
+    metricTokens: 'Tokens',
+    metricRequests: 'API Requests',
+    modeCompare: 'Compare Models',
+    modeTotal: 'Total Trend',
+    dsTotalRequests: 'Total API Requests',
+    dsTotalTokens: 'Total Tokens',
+    logsTitle: 'Detailed Request Logs',
+    logsSubtitleDefault: 'Search, sort by column, and export usage logs',
+    logsCountFmt: ({ total }) => `${total} matching records (click column headers to sort)`,
+    logsEmpty: 'No matching logs found. Try adjusting the date range or search query.',
+    btnExportCsv: 'Export CSV',
+    btnExportJson: 'Export JSON',
+    searchPlaceholder: 'Search model, project, task, or status...',
+    rowsPerPageLabel: 'Rows per page',
+    rows10: '10 rows',
+    rows15: '15 rows',
+    rows30: '30 rows',
+    rows50: '50 rows',
+    colTimestamp: 'Timestamp',
+    colTaskProject: 'Task / Project',
+    colLatency: 'Latency',
+    colEstCost: 'Est. Cost',
+    colStatusSource: 'Status / Source',
+    statusSuccess: 'Success',
+    statusError: 'Error',
+    statusCancelled: 'Cancelled',
+    srcLive: 'Live',
+    srcMock: 'Mock',
+    paginationFmt: ({ start, end, total }) => `Showing ${start}–${end} of ${total}`,
+    btnPrev: 'Previous',
+    btnNext: 'Next',
+    manageModalTitle: 'Data Management & Model Pricing',
+    btnClose: 'Close',
+    datasetManagementTitle: 'Dataset Management',
+    sqlitePathLabel: 'Local SQLite path:',
+    btnResetMock: 'Reset 30-Day Mock Data',
+    btnClearMock: 'Clear Mock Data',
+    btnClearLive: 'Clear Live Logs',
+    pricingCatalogTitle: 'Built-in Model Pricing Reference (USD per 1M Tokens)',
+    exportModalTitle: 'Export Complete',
+    exportModalTitleFmt: ({ format }) => `Export Complete (${format})`,
+    exportSummaryFmt: ({ count, filename }) => `Successfully exported ${count} records to ${filename}`,
+    exportPathLabel: 'Saved local path:',
+    exportPathStandalone: '(Browser download only in standalone preview mode)',
+    btnCopyExport: 'Copy Content',
+    btnRedownloadExport: 'Download Again',
+    toastLoadError: ({ msg }) => `Failed to load data: ${msg}`,
+    toastRefreshed: 'Refreshed latest usage metrics',
+    toastNeedDates: 'Please select both start and end dates',
+    toastExporting: ({ format }) => `Generating ${format} report...`,
+    toastExportDone: ({ count, format }) => `Exported ${count} records as ${format}`,
+    toastExportErr: ({ msg }) => `Export failed: ${msg}`,
+    toastCopied: 'Copied full export content to clipboard',
+    toastCopiedFallback: 'Copied preview content to clipboard',
+    toastSampleLogged: 'Sample live usage event recorded',
+    toastActionDone: 'Action completed',
+    toastActionErr: ({ msg }) => `Action failed: ${msg}`,
+    toastFallbackPreview: 'MCP host unavailable, switched to standalone preview mode',
+    toastLangSwitched: 'Switched language to English',
+  },
+  'zh-TW': {
+    docTitle: 'Antigravity 模型用量監控儀表板',
+    appTitle: '模型用量監控儀表板',
+    statusConnecting: '連線中...',
+    statusConnected: 'Antigravity MCP 已連線',
+    statusPreview: '獨立預覽模式',
+    loadingStats: '正在載入統計資料...',
+    metaSummary: ({ live, mock, start, end }) => `即時攔截 ${live} 筆・模擬資料 ${mock} 筆・統計區間 ${start} ~ ${end}`,
+    dbPathStandalone: '瀏覽器獨立預覽記憶體模式',
+    btnInjectSample: '+ 記錄測試事件',
+    btnInjectSampleTitle: '透過 Usage Logger Middleware 寫入一筆即時測試事件',
+    btnManageData: '資料與費率',
+    btnManageDataTitle: '管理模擬資料與檢視費率表',
+    btnThemeToggle: '深淺切換',
+    btnThemeToggleTitle: '切換深色／淺色預覽主題',
+    btnRefresh: '重新整理',
+    rangeToday: '今日',
+    range7d: '過去 7 天',
+    range30d: '過去 30 天',
+    rangeCustom: '自訂區間',
+    dateTo: '至',
+    btnApply: '套用',
+    sourceAll: '全部資料',
+    sourceLive: '僅即時攔截',
+    sourceMock: '模擬資料',
+    modelsLabel: '偵測模型：',
+    allModelsChip: '全部模型',
+    kpiRequestsLabel: '總請求次數',
+    kpiSuccessRateLabel: '成功率：',
+    activeModelsText: ({ count }) => `${count} 個活躍模型`,
+    kpiTokensLabel: '總消耗 Token 數',
+    labelInput: '輸入',
+    labelOutput: '輸出',
+    kpiCostLabel: '預估總花費 (USD)',
+    kpiAvgCostLabel: '平均單次：',
+    kpiLatencyLabel: '平均延遲時間',
+    kpiLatencySub: '含 Input / Output 全程耗時',
+    deltaSuffix: '較前期',
+    donutTitle: '各模型佔比分佈',
+    donutSubtitle: '依模型統計請求佔比與 Token 消耗佔比',
+    metricTokenShare: 'Token 佔比',
+    metricRequestShare: '請求佔比',
+    donutEmpty: '尚無模型佔比資料',
+    unitReq: '次',
+    barTitle: '各模型 Input / Output Token 比較',
+    barSubtitle: '分組長條圖對照輸入與輸出 Token 消耗',
+    dsInputTokens: 'Input Tokens（輸入）',
+    dsOutputTokens: 'Output Tokens（輸出）',
+    breakdownTableTitle: '模型用量明細統計',
+    breakdownTableSubtitle: '依總 Token 消耗排序之各模型彙總表現',
+    breakdownEmpty: '目前篩選條件下尚無任何模型用量紀錄',
+    colModel: '模型名稱',
+    colProvider: '供應商',
+    colRequests: '請求次數',
+    colReqShare: '請求佔比',
+    colInputTokens: 'Input Tokens',
+    colOutputTokens: 'Output Tokens',
+    colTotalTokens: '總 Tokens',
+    colTokenShare: 'Token 佔比',
+    colAvgLatency: '平均延遲',
+    colEstCostUsd: '預估費用 (USD)',
+    trendTitle: '時間趨勢分析',
+    trendSubtitleDefault: '顯示每日／每小時 Token 消耗量與 API 呼叫次數變化',
+    trendSubtitleFmt: ({ gran, metric, mode }) => `目前檢視：${gran} ${metric}（${mode}）`,
+    granAuto: '自動',
+    granHour: '每小時',
+    granDay: '每日',
+    metricTokens: 'Token 消耗',
+    metricRequests: 'API 呼叫次數',
+    modeCompare: '各模型疊加',
+    modeTotal: '總量趨勢',
+    dsTotalRequests: '總 API 呼叫次數',
+    dsTotalTokens: '總消耗 Tokens',
+    logsTitle: '詳細呼叫紀錄',
+    logsSubtitleDefault: '支援關鍵字搜尋、欄位排序與一鍵匯出',
+    logsCountFmt: ({ total }) => `符合條件共 ${total} 筆明細紀錄（點選表頭可切換排序）`,
+    logsEmpty: '查無符合條件的紀錄，請調整時間範圍或搜尋關鍵字',
+    btnExportCsv: '匯出 CSV',
+    btnExportJson: '匯出 JSON',
+    searchPlaceholder: '搜尋模型名稱、專案、任務關鍵字或狀態...',
+    rowsPerPageLabel: '每頁顯示',
+    rows10: '10 筆',
+    rows15: '15 筆',
+    rows30: '30 筆',
+    rows50: '50 筆',
+    colTimestamp: '時間戳記',
+    colTaskProject: '任務／專案名稱',
+    colLatency: '延遲時間',
+    colEstCost: '預估費用',
+    colStatusSource: '狀態／來源',
+    statusSuccess: '成功',
+    statusError: '錯誤',
+    statusCancelled: '已取消',
+    srcLive: '即時',
+    srcMock: '模擬',
+    paginationFmt: ({ start, end, total }) => `顯示第 ${start} - ${end} 筆，共 ${total} 筆`,
+    btnPrev: '上一頁',
+    btnNext: '下一頁',
+    manageModalTitle: '資料管理與模型計費標準',
+    btnClose: '關閉',
+    datasetManagementTitle: '資料集管理',
+    sqlitePathLabel: '本地 SQLite 儲存路徑：',
+    btnResetMock: '重建 30 天模擬資料',
+    btnClearMock: '清除模擬資料',
+    btnClearLive: '清除即時紀錄',
+    pricingCatalogTitle: '內建模型預估計費標準（美元 / 每百萬 Token）',
+    exportModalTitle: '報表匯出完成',
+    exportModalTitleFmt: ({ format }) => `報表匯出完成（${format}）`,
+    exportSummaryFmt: ({ count, filename }) => `已成功匯出 ${count} 筆紀錄，檔名：${filename}`,
+    exportPathLabel: '本機儲存路徑：',
+    exportPathStandalone: '（獨立預覽模式僅透過瀏覽器下載）',
+    btnCopyExport: '複製內容',
+    btnRedownloadExport: '再次下載檔案',
+    toastLoadError: ({ msg }) => `資料載入失敗：${msg}`,
+    toastRefreshed: '已更新最新統計資料',
+    toastNeedDates: '請同時選擇起始與結束日期',
+    toastExporting: ({ format }) => `正在產生 ${format} 報表...`,
+    toastExportDone: ({ count, format }) => `已匯出 ${count} 筆 ${format} 紀錄`,
+    toastExportErr: ({ msg }) => `匯出失敗：${msg}`,
+    toastCopied: '已複製完整報表內容至剪貼簿',
+    toastCopiedFallback: '已選取並複製預覽區內容',
+    toastSampleLogged: '已寫入測試事件',
+    toastActionDone: '操作完成',
+    toastActionErr: ({ msg }) => `操作失敗：${msg}`,
+    toastFallbackPreview: '無法連線至 MCP 宿主，已切換獨立預覽模式',
+    toastLangSwitched: '已切換介面語言為繁體中文',
+  },
+};
+
 const state = {
+  lang: 'en', // Default to English; click to switch to Traditional Chinese
+  langSyncedFromServer: false,
   connected: false,
   standalone: false,
   theme: 'light',
@@ -33,11 +292,56 @@ let trendChart = null;
 let searchDebounceTimer = null;
 let toastTimer = null;
 
-// ---------------- 數值與日期格式化工具 ----------------
-const nfInt = new Intl.NumberFormat('zh-TW');
+function t(key, vars) {
+  const dict = I18N[state.lang] || I18N.en;
+  const entry = dict[key] ?? I18N.en[key] ?? key;
+  return typeof entry === 'function' ? entry(vars || {}) : entry;
+}
 
+function applyStaticTranslations() {
+  document.documentElement.lang = state.lang === 'zh-TW' ? 'zh-Hant-TW' : 'en';
+  document.title = t('docTitle');
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key) el.textContent = t(key);
+  });
+
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    if (key) el.setAttribute('title', t(key));
+  });
+
+  const searchInput = document.getElementById('inputSearchLogs');
+  if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+
+  document.querySelectorAll('#langSegmented .seg-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === state.lang);
+  });
+}
+
+async function setLanguage(lang, { persist = true, notify = false } = {}) {
+  const resolved = lang === 'zh-TW' ? 'zh-TW' : 'en';
+  state.lang = resolved;
+  applyStaticTranslations();
+
+  if (state.data) {
+    renderAll(state.data);
+  }
+  if (notify) {
+    showToast(t('toastLangSwitched'));
+  }
+  if (persist && state.connected && mcpApp) {
+    try {
+      await callAppTool('app_set_language', { language: resolved });
+    } catch {}
+  }
+}
+
+// ---------------- Formatting Helpers ----------------
 function fmtNum(n) {
-  return nfInt.format(Math.round(Number(n) || 0));
+  const locale = state.lang === 'zh-TW' ? 'zh-TW' : 'en-US';
+  return new Intl.NumberFormat(locale).format(Math.round(Number(n) || 0));
 }
 
 function fmtCompact(n) {
@@ -77,7 +381,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
 }
 
-// ---------------- 主題管理（自動同步 Antigravity 深淺模式） ----------------
+// ---------------- Theme Sync ----------------
 function setTheme(theme) {
   const resolved = theme === 'dark' ? 'dark' : 'light';
   state.theme = resolved;
@@ -121,14 +425,14 @@ function getChartThemeTokens() {
   };
 }
 
-// ---------------- 與 MCP Server 溝通 ----------------
+// ---------------- MCP Server RPC ----------------
 async function callAppTool(name, args = {}) {
   if (!state.connected || !mcpApp) {
     return runStandaloneTool(name, args);
   }
   const result = await mcpApp.callServerTool({ name, arguments: args });
   if (result?.isError) {
-    const errText = result?.content?.[0]?.text || '工具呼叫失敗';
+    const errText = result?.content?.[0]?.text || 'Tool call failed';
     throw new Error(errText);
   }
   return result?.structuredContent ?? null;
@@ -153,17 +457,24 @@ async function fetchDashboardData() {
       granularity: state.granularity,
     });
     if (payload) {
+      if (!state.langSyncedFromServer && payload.meta?.language) {
+        state.langSyncedFromServer = true;
+        if (payload.meta.language !== state.lang) {
+          state.lang = payload.meta.language === 'zh-TW' ? 'zh-TW' : 'en';
+          applyStaticTranslations();
+        }
+      }
       renderAll(payload);
     }
   } catch (err) {
-    showToast(`資料載入失敗：${err.message || err}`);
+    showToast(t('toastLoadError', { msg: err.message || err }));
   } finally {
     state.loading = false;
     document.getElementById('appRoot').classList.remove('loading-overlay');
   }
 }
 
-// ---------------- 畫面渲染邏輯 ----------------
+// ---------------- Rendering ----------------
 function renderAll(payload) {
   state.data = payload;
   if (!state.startDate && payload.meta?.startDate) {
@@ -190,28 +501,31 @@ function renderHeaderMeta(meta) {
 
   if (state.connected) {
     pill.classList.remove('preview');
-    pillText.textContent = 'Antigravity MCP 已連線';
+    pillText.textContent = t('statusConnected');
   } else {
     pill.classList.add('preview');
-    pillText.textContent = '獨立預覽模式';
+    pillText.textContent = t('statusPreview');
   }
 
-  const live = meta?.liveCount ?? 0;
-  const mock = meta?.mockCount ?? 0;
-  summaryText.textContent = `即時攔截 ${fmtNum(live)} 筆・模擬資料 ${fmtNum(mock)} 筆・統計區間 ${meta?.startDate || '--'} ~ ${meta?.endDate || '--'}`;
-  document.getElementById('modalDbPath').textContent = meta?.dbPath || '瀏覽器獨立預覽記憶體模式';
+  summaryText.textContent = t('metaSummary', {
+    live: fmtNum(meta?.liveCount ?? 0),
+    mock: fmtNum(meta?.mockCount ?? 0),
+    start: meta?.startDate || '--',
+    end: meta?.endDate || '--',
+  });
+  document.getElementById('modalDbPath').textContent = meta?.dbPath || t('dbPathStandalone');
 }
 
 function renderModelChips(models) {
   const container = document.getElementById('modelChipsContainer');
   const allActive = state.selectedModels.length === 0;
-  let html = `<span class="chips-label">偵測模型：</span>`;
-  html += `<button class="model-chip ${allActive ? 'active' : ''}" data-model="__ALL__">全部模型 <span class="chip-count">(${models.length})</span></button>`;
+  let html = `<span class="chips-label">${escapeHtml(t('modelsLabel'))}</span>`;
+  html += `<button class="model-chip ${allActive ? 'active' : ''}" data-model="__ALL__">${escapeHtml(t('allModelsChip'))} <span class="chip-count">(${models.length})</span></button>`;
 
   for (const m of models) {
     const active = state.selectedModels.includes(m.modelId);
     html += `
-      <button class="model-chip ${active ? 'active' : ''}" data-model="${escapeHtml(m.modelId)}" title="${escapeHtml(m.provider)} ・ ${fmtNum(m.totalTokens)} Tokens">
+      <button class="model-chip ${active ? 'active' : ''}" data-model="${escapeHtml(m.modelId)}" title="${escapeHtml(m.provider)} · ${fmtNum(m.totalTokens)} Tokens">
         <span class="chip-dot" style="background:${escapeHtml(m.color)}"></span>
         <span>${escapeHtml(m.modelName)}</span>
         <span class="chip-count">${fmtNum(m.requests)}</span>
@@ -225,7 +539,7 @@ function renderDelta(elId, pct, invertGood = false) {
   const el = document.getElementById(elId);
   const val = Number(pct) || 0;
   const prefix = val > 0 ? '+' : '';
-  el.textContent = `${prefix}${val}% 較前期`;
+  el.textContent = `${prefix}${val}% ${t('deltaSuffix')}`;
   el.classList.remove('up', 'down');
   if (val > 0) el.classList.add(invertGood ? 'down' : 'up');
   else if (val < 0) el.classList.add(invertGood ? 'up' : 'down');
@@ -234,7 +548,7 @@ function renderDelta(elId, pct, invertGood = false) {
 function renderSummaryCards(summary, meta) {
   document.getElementById('kpiRequests').textContent = fmtNum(summary.totalRequests);
   document.getElementById('kpiSuccessRate').textContent = `${summary.successRate}%`;
-  document.getElementById('kpiActiveModels').textContent = `${summary.activeModelsCount} 個活躍模型`;
+  document.getElementById('kpiActiveModels').textContent = t('activeModelsText', { count: summary.activeModelsCount });
   renderDelta('deltaRequests', summary.deltas?.totalRequestsPct);
 
   document.getElementById('kpiTotalTokens').textContent = fmtNum(summary.totalTokens);
@@ -255,7 +569,7 @@ function renderSummaryCards(summary, meta) {
   renderDelta('deltaLatency', summary.deltas?.avgLatencyPct, true);
 }
 
-// ---------------- 圖表渲染 (Chart.js 4) ----------------
+// ---------------- Charts (Chart.js 4) ----------------
 function renderCharts(payload) {
   const themeTokens = getChartThemeTokens();
   renderDonutChart(payload.modelBreakdown || [], themeTokens);
@@ -274,7 +588,7 @@ function renderDonutChart(breakdown, tk) {
   }
 
   if (!breakdown.length) {
-    legendEl.innerHTML = `<div class="empty-state">尚無模型佔比資料</div>`;
+    legendEl.innerHTML = `<div class="empty-state">${escapeHtml(t('donutEmpty'))}</div>`;
     return;
   }
 
@@ -311,9 +625,9 @@ function renderDonutChart(breakdown, tk) {
             label(ctx) {
               const item = breakdown[ctx.dataIndex];
               if (metric === 'requests') {
-                return ` ${item.modelName}：${fmtNum(item.requests)} 次 (${item.requestSharePct}%)`;
+                return ` ${item.modelName}: ${fmtNum(item.requests)} ${t('unitReq')} (${item.requestSharePct}%)`;
               }
-              return ` ${item.modelName}：${fmtNum(item.totalTokens)} Tokens (${item.tokenSharePct}%)`;
+              return ` ${item.modelName}: ${fmtNum(item.totalTokens)} Tokens (${item.tokenSharePct}%)`;
             },
           },
         },
@@ -323,7 +637,7 @@ function renderDonutChart(breakdown, tk) {
 
   legendEl.innerHTML = breakdown
     .map((m) => {
-      const valText = metric === 'requests' ? `${fmtNum(m.requests)} 次` : fmtCompact(m.totalTokens);
+      const valText = metric === 'requests' ? `${fmtNum(m.requests)} ${t('unitReq')}` : fmtCompact(m.totalTokens);
       const pct = metric === 'requests' ? m.requestSharePct : m.tokenSharePct;
       return `
         <div class="donut-legend-item">
@@ -332,7 +646,7 @@ function renderDonutChart(breakdown, tk) {
             <span class="donut-legend-name" title="${escapeHtml(m.modelName)}">${escapeHtml(m.modelName)}</span>
           </div>
           <div class="donut-legend-right">
-            <span>${valText}</span>
+            <span>${escapeHtml(valText)}</span>
             <span class="donut-legend-pct">${pct}%</span>
           </div>
         </div>
@@ -358,14 +672,14 @@ function renderBarChart(breakdown, tk) {
       labels,
       datasets: [
         {
-          label: 'Input Tokens（輸入）',
+          label: t('dsInputTokens'),
           data: inputVals,
           backgroundColor: 'rgba(59, 130, 246, 0.85)',
           borderRadius: 5,
           maxBarThickness: 28,
         },
         {
-          label: 'Output Tokens（輸出）',
+          label: t('dsOutputTokens'),
           data: outputVals,
           backgroundColor: 'rgba(16, 185, 129, 0.85)',
           borderRadius: 5,
@@ -390,7 +704,7 @@ function renderBarChart(breakdown, tk) {
           padding: 10,
           callbacks: {
             label(ctx) {
-              return ` ${ctx.dataset.label}：${fmtNum(ctx.raw)}`;
+              return ` ${ctx.dataset.label}: ${fmtNum(ctx.raw)}`;
             },
           },
         },
@@ -421,10 +735,14 @@ function renderTrendChart(trend, tk) {
   }
   if (!trend) return;
 
-  const granLabel = trend.granularity === 'hour' ? '每小時' : '每日';
-  const metricLabel = state.trendMetric === 'requests' ? 'API 呼叫次數' : 'Token 消耗量';
-  const modeLabel = state.trendMode === 'compare' ? '各模型疊加比較' : '總量趨勢';
-  document.getElementById('trendSubtitle').textContent = `目前檢視：${granLabel} ${metricLabel}（${modeLabel}）`;
+  const granLabel = trend.granularity === 'hour' ? t('granHour') : t('granDay');
+  const metricLabel = state.trendMetric === 'requests' ? t('metricRequests') : t('metricTokens');
+  const modeLabel = state.trendMode === 'compare' ? t('modeCompare') : t('modeTotal');
+  document.getElementById('trendSubtitle').textContent = t('trendSubtitleFmt', {
+    gran: granLabel,
+    metric: metricLabel,
+    mode: modeLabel,
+  });
 
   const datasets = [];
   if (state.trendMode === 'compare') {
@@ -446,7 +764,7 @@ function renderTrendChart(trend, tk) {
   } else {
     if (state.trendMetric === 'requests') {
       datasets.push({
-        label: '總 API 呼叫次數',
+        label: t('dsTotalRequests'),
         data: trend.totalSeries.requests,
         borderColor: '#3b82f6',
         backgroundColor: 'rgba(59, 130, 246, 0.16)',
@@ -458,7 +776,7 @@ function renderTrendChart(trend, tk) {
     } else {
       datasets.push(
         {
-          label: '總消耗 Tokens',
+          label: t('dsTotalTokens'),
           data: trend.totalSeries.tokens,
           borderColor: '#6366f1',
           backgroundColor: 'rgba(99, 102, 241, 0.14)',
@@ -468,7 +786,7 @@ function renderTrendChart(trend, tk) {
           fill: true,
         },
         {
-          label: 'Input Tokens',
+          label: t('colInputTokens'),
           data: trend.totalSeries.inputTokens,
           borderColor: '#3b82f6',
           borderDash: [5, 4],
@@ -478,7 +796,7 @@ function renderTrendChart(trend, tk) {
           fill: false,
         },
         {
-          label: 'Output Tokens',
+          label: t('colOutputTokens'),
           data: trend.totalSeries.outputTokens,
           borderColor: '#10b981',
           borderDash: [5, 4],
@@ -518,8 +836,8 @@ function renderTrendChart(trend, tk) {
               return trend.keys?.[idx] || items[0]?.label || '';
             },
             label(ctx) {
-              const unit = state.trendMetric === 'requests' ? ' 次' : ' Tokens';
-              return ` ${ctx.dataset.label}：${fmtNum(ctx.raw)}${unit}`;
+              const unit = state.trendMetric === 'requests' ? ` ${t('unitReq')}` : ' Tokens';
+              return ` ${ctx.dataset.label}: ${fmtNum(ctx.raw)}${unit}`;
             },
           },
         },
@@ -542,11 +860,11 @@ function renderTrendChart(trend, tk) {
   });
 }
 
-// ---------------- 表格渲染 ----------------
+// ---------------- Tables ----------------
 function renderBreakdownTable(breakdown) {
   const tbody = document.getElementById('breakdownTableBody');
   if (!breakdown.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="empty-state">目前篩選條件下尚無任何模型用量紀錄</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" class="empty-state">${escapeHtml(t('breakdownEmpty'))}</td></tr>`;
     return;
   }
   tbody.innerHTML = breakdown
@@ -589,23 +907,23 @@ function renderLogsTable(logs) {
   const pageSize = logs?.pageSize || state.pageSize;
   const totalPages = logs?.totalPages || 1;
 
-  document.getElementById('logsCountSubtitle').textContent = `符合條件共 ${fmtNum(total)} 筆明細紀錄（點選表頭可切換排序）`;
+  document.getElementById('logsCountSubtitle').textContent = t('logsCountFmt', { total: fmtNum(total) });
 
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="8" class="empty-state">查無符合條件的紀錄，請調整時間範圍或搜尋關鍵字</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="empty-state">${escapeHtml(t('logsEmpty'))}</td></tr>`;
   } else {
     tbody.innerHTML = rows
       .map((r) => {
         const statusMap = {
-          success: { cls: 'badge-success', text: '成功' },
-          error: { cls: 'badge-error', text: '錯誤' },
-          cancelled: { cls: 'badge-cancelled', text: '已取消' },
+          success: { cls: 'badge-success', text: t('statusSuccess') },
+          error: { cls: 'badge-error', text: t('statusError') },
+          cancelled: { cls: 'badge-cancelled', text: t('statusCancelled') },
         };
         const st = statusMap[r.status] || statusMap.success;
         const srcBadge =
           r.source === 'mock'
-            ? `<span class="badge badge-mock">模擬</span>`
-            : `<span class="badge badge-live">即時</span>`;
+            ? `<span class="badge badge-mock">${escapeHtml(t('srcMock'))}</span>`
+            : `<span class="badge badge-live">${escapeHtml(t('srcLive'))}</span>`;
 
         return `
           <tr>
@@ -624,7 +942,7 @@ function renderLogsTable(logs) {
             <td class="num">${fmtNum(r.latencyMs)} ms</td>
             <td class="num">${fmtCost(r.estimatedCostUsd)}</td>
             <td style="white-space:nowrap;">
-              <span class="badge ${st.cls}">${st.text}</span>
+              <span class="badge ${st.cls}">${escapeHtml(st.text)}</span>
               ${srcBadge}
             </td>
           </tr>
@@ -635,12 +953,15 @@ function renderLogsTable(logs) {
 
   const startIdx = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const endIdx = Math.min(total, page * pageSize);
-  document.getElementById('paginationInfo').textContent = `顯示第 ${fmtNum(startIdx)} - ${fmtNum(endIdx)} 筆，共 ${fmtNum(total)} 筆`;
+  document.getElementById('paginationInfo').textContent = t('paginationFmt', {
+    start: fmtNum(startIdx),
+    end: fmtNum(endIdx),
+    total: fmtNum(total),
+  });
   document.getElementById('pageIndicator').textContent = `${page} / ${totalPages}`;
   document.getElementById('btnPrevPage').disabled = page <= 1;
   document.getElementById('btnNextPage').disabled = page >= totalPages;
 
-  // 更新表頭排序指示
   document.querySelectorAll('th.sortable').forEach((th) => {
     const key = th.dataset.sort;
     const arrow = th.querySelector('.sort-arrow');
@@ -654,7 +975,7 @@ function renderLogsTable(logs) {
   });
 }
 
-// ---------------- 匯出功能 ----------------
+// ---------------- Export ----------------
 function triggerBrowserDownload(filename, mimeType, content) {
   try {
     const blob = new Blob([content], { type: mimeType });
@@ -674,7 +995,7 @@ function triggerBrowserDownload(filename, mimeType, content) {
 
 async function handleExport(format) {
   try {
-    showToast(`正在產生 ${format.toUpperCase()} 報表...`);
+    showToast(t('toastExporting', { format: format.toUpperCase() }));
     const result = await callAppTool('app_export_usage', {
       format,
       range: state.range,
@@ -684,23 +1005,26 @@ async function handleExport(format) {
       models: state.selectedModels,
       search: state.search,
     });
-    if (!result) throw new Error('伺服器未回傳匯出資料');
+    if (!result) throw new Error('Empty export payload');
 
     state.lastExport = result;
     triggerBrowserDownload(result.filename, result.mimeType, result.content);
 
-    document.getElementById('exportModalTitle').textContent = `報表匯出完成（${result.format.toUpperCase()}）`;
-    document.getElementById('exportSummaryText').textContent = `已成功匯出 ${fmtNum(result.count)} 筆紀錄，檔名：${result.filename}`;
-    document.getElementById('exportFilePath').textContent = result.filePath || '（獨立預覽模式僅透過瀏覽器下載）';
+    document.getElementById('exportModalTitle').textContent = t('exportModalTitleFmt', { format: result.format.toUpperCase() });
+    document.getElementById('exportSummaryText').textContent = t('exportSummaryFmt', {
+      count: fmtNum(result.count),
+      filename: result.filename,
+    });
+    document.getElementById('exportFilePath').textContent = result.filePath || t('exportPathStandalone');
     document.getElementById('exportPreviewArea').value = result.content.slice(0, 12000);
     document.getElementById('exportModal').classList.add('open');
-    showToast(`已匯出 ${fmtNum(result.count)} 筆 ${result.format.toUpperCase()} 紀錄`);
+    showToast(t('toastExportDone', { count: fmtNum(result.count), format: result.format.toUpperCase() }));
   } catch (err) {
-    showToast(`匯出失敗：${err.message || err}`);
+    showToast(t('toastExportErr', { msg: err.message || err }));
   }
 }
 
-// ---------------- 彈窗與事件綁定 ----------------
+// ---------------- Modals & Event Wiring ----------------
 async function openManageModal() {
   document.getElementById('manageModal').classList.add('open');
   try {
@@ -722,7 +1046,18 @@ async function openManageModal() {
 }
 
 function bindEvents() {
-  // 時間範圍切換
+  // Language toggle (EN <-> 繁中)
+  document.getElementById('langSegmented').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-lang]');
+    if (!btn) return;
+    const nextLang = btn.dataset.lang;
+    if (nextLang && nextLang !== state.lang) {
+      state.langSyncedFromServer = true;
+      setLanguage(nextLang, { persist: true, notify: true });
+    }
+  });
+
+  // Time Range
   document.getElementById('rangeSegmented').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-range]');
     if (!btn) return;
@@ -740,7 +1075,7 @@ function bindEvents() {
     const s = document.getElementById('inputStartDate').value;
     const end = document.getElementById('inputEndDate').value;
     if (!s || !end) {
-      showToast('請同時選擇起始與結束日期');
+      showToast(t('toastNeedDates'));
       return;
     }
     state.range = 'custom';
@@ -750,7 +1085,7 @@ function bindEvents() {
     fetchDashboardData();
   });
 
-  // 資料來源切換
+  // Source Filter
   document.getElementById('sourceSegmented').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-source]');
     if (!btn) return;
@@ -760,7 +1095,7 @@ function bindEvents() {
     fetchDashboardData();
   });
 
-  // 模型篩選晶片
+  // Model Chips
   document.getElementById('modelChipsContainer').addEventListener('click', (e) => {
     const chip = e.target.closest('button[data-model]');
     if (!chip) return;
@@ -776,7 +1111,7 @@ function bindEvents() {
     fetchDashboardData();
   });
 
-  // 圓餅圖指標切換
+  // Donut Metric
   document.getElementById('donutMetricSeg').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-metric]');
     if (!btn) return;
@@ -785,7 +1120,7 @@ function bindEvents() {
     if (state.data) renderDonutChart(state.data.modelBreakdown || [], getChartThemeTokens());
   });
 
-  // 趨勢圖控制
+  // Trend Controls
   document.getElementById('trendGranularitySeg').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-granularity]');
     if (!btn) return;
@@ -810,7 +1145,7 @@ function bindEvents() {
     if (state.data) renderTrendChart(state.data.trend, getChartThemeTokens());
   });
 
-  // 搜尋與排序、分頁
+  // Search, Sort, Pagination
   document.getElementById('inputSearchLogs').addEventListener('input', (e) => {
     state.search = e.target.value;
     state.page = 1;
@@ -853,10 +1188,10 @@ function bindEvents() {
     }
   });
 
-  // 頂部功能按鈕
+  // Top Action Buttons
   document.getElementById('btnRefresh').addEventListener('click', () => {
     fetchDashboardData();
-    showToast('已更新最新統計資料');
+    showToast(t('toastRefreshed'));
   });
 
   document.getElementById('btnThemeToggle').addEventListener('click', () => {
@@ -866,17 +1201,17 @@ function bindEvents() {
   document.getElementById('btnInjectSample').addEventListener('click', async () => {
     try {
       const res = await callAppTool('app_manage_mock_data', { action: 'inject_sample' });
-      showToast(res?.message || '已寫入測試事件');
+      showToast(res?.message || t('toastSampleLogged'));
       await fetchDashboardData();
     } catch (err) {
-      showToast(`寫入失敗：${err.message || err}`);
+      showToast(t('toastActionErr', { msg: err.message || err }));
     }
   });
 
   document.getElementById('btnExportCsv').addEventListener('click', () => handleExport('csv'));
   document.getElementById('btnExportJson').addEventListener('click', () => handleExport('json'));
 
-  // 彈窗按鈕
+  // Modals
   document.getElementById('btnManageData').addEventListener('click', openManageModal);
   document.getElementById('btnCloseModal').addEventListener('click', () => {
     document.getElementById('manageModal').classList.remove('open');
@@ -889,12 +1224,12 @@ function bindEvents() {
     if (!state.lastExport?.content) return;
     try {
       await navigator.clipboard.writeText(state.lastExport.content);
-      showToast('已複製完整報表內容至剪貼簿');
+      showToast(t('toastCopied'));
     } catch {
       const area = document.getElementById('exportPreviewArea');
       area.select();
       document.execCommand('copy');
-      showToast('已選取並複製預覽區內容');
+      showToast(t('toastCopiedFallback'));
     }
   });
 
@@ -906,12 +1241,12 @@ function bindEvents() {
   async function manageAction(action) {
     try {
       const res = await callAppTool('app_manage_mock_data', { action });
-      showToast(res?.message || '操作完成');
+      showToast(res?.message || t('toastActionDone'));
       document.getElementById('manageModal').classList.remove('open');
       state.page = 1;
       await fetchDashboardData();
     } catch (err) {
-      showToast(`操作失敗：${err.message || err}`);
+      showToast(t('toastActionErr', { msg: err.message || err }));
     }
   }
 
@@ -920,7 +1255,7 @@ function bindEvents() {
   document.getElementById('btnClearLive').addEventListener('click', () => manageAction('clear_live'));
 }
 
-// ---------------- 獨立預覽模式降級引擎（讓直接開啟 dist/app.html 也能完整互動） ----------------
+// ---------------- Standalone Browser Preview Fallback ----------------
 let standaloneEvents = null;
 
 function ensureStandaloneEvents() {
@@ -933,10 +1268,10 @@ function ensureStandaloneEvents() {
     { id: 'gpt-5.2', name: 'GPT-5.2', provider: 'OpenAI', color: '#10B981', inP: 2.5, outP: 10 },
   ];
   const tasks = [
-    ['antigravity-console', '儀表板響應式圖表開發'],
-    ['order-gateway', 'OAuth2 認證模組修復'],
-    ['analytics-pipeline', 'SQLite 查詢效能調校'],
-    ['design-system', '深色模式色彩同步'],
+    ['antigravity-console', 'Dashboard responsive grid & charts refactor'],
+    ['order-gateway', 'OAuth2 auth middleware fix'],
+    ['analytics-pipeline', 'SQLite WAL query optimization'],
+    ['design-system', 'Dark mode token sync'],
   ];
   const now = Date.now();
   const list = [];
@@ -972,6 +1307,9 @@ function ensureStandaloneEvents() {
 
 function runStandaloneTool(name, args) {
   const events = ensureStandaloneEvents();
+  if (name === 'app_set_language') {
+    return { ok: true, language: args.language };
+  }
   if (name === 'app_get_pricing_catalog') {
     return {
       models: [
@@ -995,7 +1333,7 @@ function runStandaloneTool(name, args) {
         provider: 'Google',
         color: '#4285F4',
         projectName: 'antigravity-preview',
-        taskName: '獨立預覽測試事件',
+        taskName: 'Standalone preview sample event',
         inputTokens: 4200,
         outputTokens: 1180,
         totalTokens: 5380,
@@ -1004,15 +1342,15 @@ function runStandaloneTool(name, args) {
         status: 'success',
         source: 'live',
       });
-      return { ok: true, message: '已加入 1 筆獨立預覽即時事件' };
+      return { ok: true, message: t('toastSampleLogged') };
     }
-    return { ok: true, message: '獨立預覽模式下僅供畫面展示' };
+    return { ok: true, message: t('toastActionDone') };
   }
   if (name === 'app_export_usage') {
     const isJson = args.format === 'json';
     const content = isJson
       ? JSON.stringify({ exportedAt: new Date().toISOString(), count: events.length, records: events }, null, 2)
-      : '\uFEFF時間戳記,模型名稱,專案,Input Tokens,Output Tokens,延遲(ms),費用(USD)\r\n' +
+      : '\uFEFFTimestamp,Model,Project,Input Tokens,Output Tokens,Latency(ms),Cost(USD)\r\n' +
         events.map((e) => `${e.isoTime},${e.modelName},${e.projectName},${e.inputTokens},${e.outputTokens},${e.latencyMs},${e.estimatedCostUsd}`).join('\r\n');
     return {
       format: isJson ? 'json' : 'csv',
@@ -1024,7 +1362,6 @@ function runStandaloneTool(name, args) {
     };
   }
 
-  // app_get_dashboard_data 簡化聚合
   const now = Date.now();
   const days = args.range === 'today' ? 1 : args.range === '30d' ? 30 : 7;
   const startMs = now - days * 86400_000;
@@ -1069,8 +1406,8 @@ function runStandaloneTool(name, args) {
     modelBreakdown: breakdown,
     trend: {
       granularity: 'day',
-      labels: ['Day -6', 'Day -5', 'Day -4', 'Day -3', 'Day -2', '昨天', '今日'],
-      keys: ['Day -6', 'Day -5', 'Day -4', 'Day -3', 'Day -2', '昨天', '今日'],
+      labels: ['D-6', 'D-5', 'D-4', 'D-3', 'D-2', 'Yesterday', 'Today'],
+      keys: ['D-6', 'D-5', 'D-4', 'D-3', 'D-2', 'Yesterday', 'Today'],
       totalSeries: {
         tokens: [48000, 62000, 55000, 71000, 69000, 82000, 76000],
         inputTokens: [36000, 48000, 41000, 54000, 52000, 63000, 58000],
@@ -1085,15 +1422,15 @@ function runStandaloneTool(name, args) {
       ),
     },
     logs: { total: filtered.length, page: 1, pageSize: 15, totalPages: 1, rows: filtered.slice(0, 15) },
-    meta: { range: args.range || '7d', startDate: '預覽起日', endDate: '今日', source: args.source || 'all', liveCount: 0, mockCount: events.length, dbPath: '' },
+    meta: { range: args.range || '7d', startDate: 'Preview', endDate: 'Today', source: args.source || 'all', liveCount: 0, mockCount: events.length, dbPath: '', language: state.lang },
   };
 }
 
-// ---------------- 啟動初始化（MCP App 握手優先，非 iframe 自動切換獨立預覽） ----------------
+// ---------------- Bootstrap ----------------
 async function bootstrap() {
   bindEvents();
+  applyStaticTranslations();
 
-  // 先依據系統偏好設定初始深淺主題，避免畫面閃爍
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   setTheme(prefersDark ? 'dark' : 'light');
 
@@ -1104,9 +1441,9 @@ async function bootstrap() {
     return;
   }
 
-  mcpApp = new App({ name: 'model-usage-dashboard', version: '1.0.0' }, {});
+  mcpApp = new App({ name: 'model-usage-dashboard', version: '1.1.0' }, {});
 
-  // 務必在 connect() 之前註冊 handlers，避免漏接初始 tool result
+  // Register handlers before connect() so initial notifications are never missed
   mcpApp.ontoolinput = ({ arguments: args }) => {
     if (args?.range) {
       state.range = args.range;
@@ -1120,6 +1457,12 @@ async function bootstrap() {
 
   mcpApp.ontoolresult = (result) => {
     if (result?.structuredContent?.summary) {
+      const serverLang = result.structuredContent.meta?.language;
+      if (!state.langSyncedFromServer && serverLang) {
+        state.langSyncedFromServer = true;
+        state.lang = serverLang === 'zh-TW' ? 'zh-TW' : 'en';
+        applyStaticTranslations();
+      }
       renderAll(result.structuredContent);
     }
   };
@@ -1133,13 +1476,12 @@ async function bootstrap() {
     state.connected = true;
     applyHostContext(mcpApp.getHostContext());
 
-    // 若尚未收到宿主推送的 toolResult，主動查詢一次最新資料
     if (!state.data) {
       await fetchDashboardData();
     }
-  } catch (err) {
+  } catch {
     state.standalone = true;
-    showToast(`無法連線至 MCP 宿主，已切換獨立預覽模式`);
+    showToast(t('toastFallbackPreview'));
     await fetchDashboardData();
   }
 }

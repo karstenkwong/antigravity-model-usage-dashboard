@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antigravity 模型用量監控儀表板</title>
+  <title>Antigravity Model Usage Dashboard</title>
   <style>/*__INLINE_CSS__*/</style>
 </head>
 <body>
   <div id="appRoot" class="dashboard-shell">
-    <!-- 頂部標題與快速操作列 -->
+    <!-- Top Header & Quick Actions -->
     <header class="dash-header">
       <div class="title-group">
         <div class="brand-badge" aria-hidden="true">
@@ -20,122 +20,126 @@
           </svg>
         </div>
         <div class="title-text">
-          <h1>模型用量監控儀表板</h1>
+          <h1 data-i18n="appTitle">Model Usage Dashboard</h1>
           <div class="subtitle-row">
             <span id="connStatusPill" class="status-pill">
               <span class="status-dot"></span>
-              <span id="connStatusText">連線中...</span>
+              <span id="connStatusText" data-i18n="statusConnecting">Connecting...</span>
             </span>
-            <span id="metaSummaryText">正在載入統計資料...</span>
+            <span id="metaSummaryText" data-i18n="loadingStats">Loading usage metrics...</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="btnInjectSample" class="btn btn-sm" title="透過 Usage Logger Middleware 寫入一筆即時測試事件">+ 記錄測試事件</button>
-        <button id="btnManageData" class="btn btn-sm" title="管理模擬資料與檢視費率表">資料與費率</button>
-        <button id="btnThemeToggle" class="btn btn-sm" title="切換深色／淺色預覽主題">深淺切換</button>
-        <button id="btnRefresh" class="btn btn-primary btn-sm">重新整理</button>
+        <div class="segmented" id="langSegmented" role="group" aria-label="Language">
+          <button class="seg-btn active" data-lang="en" title="Switch to English">EN</button>
+          <button class="seg-btn" data-lang="zh-TW" title="切換為繁體中文">繁中</button>
+        </div>
+        <button id="btnInjectSample" class="btn btn-sm" data-i18n="btnInjectSample" data-i18n-title="btnInjectSampleTitle" title="Record a live test event via Usage Logger Middleware">+ Log Sample</button>
+        <button id="btnManageData" class="btn btn-sm" data-i18n="btnManageData" data-i18n-title="btnManageDataTitle" title="Manage mock data and view pricing catalog">Data &amp; Pricing</button>
+        <button id="btnThemeToggle" class="btn btn-sm" data-i18n="btnThemeToggle" data-i18n-title="btnThemeToggleTitle" title="Toggle light / dark theme">Theme</button>
+        <button id="btnRefresh" class="btn btn-primary btn-sm" data-i18n="btnRefresh">Refresh</button>
       </div>
     </header>
 
-    <!-- 時間範圍與資料來源篩選列 -->
-    <section class="filter-bar" aria-label="篩選條件">
+    <!-- Time Range & Data Source Filter Bar -->
+    <section class="filter-bar" aria-label="Filters">
       <div class="filter-group">
-        <div class="segmented" id="rangeSegmented" role="group" aria-label="時間範圍">
-          <button class="seg-btn" data-range="today">今日</button>
-          <button class="seg-btn active" data-range="7d">過去 7 天</button>
-          <button class="seg-btn" data-range="30d">過去 30 天</button>
-          <button class="seg-btn" data-range="custom">自訂區間</button>
+        <div class="segmented" id="rangeSegmented" role="group" aria-label="Time Range">
+          <button class="seg-btn" data-range="today" data-i18n="rangeToday">Today</button>
+          <button class="seg-btn active" data-range="7d" data-i18n="range7d">Last 7 Days</button>
+          <button class="seg-btn" data-range="30d" data-i18n="range30d">Last 30 Days</button>
+          <button class="seg-btn" data-range="custom" data-i18n="rangeCustom">Custom</button>
         </div>
 
         <div id="customDateBox" class="custom-date-box">
-          <input type="date" id="inputStartDate" class="input" aria-label="起始日期" />
-          <span>至</span>
-          <input type="date" id="inputEndDate" class="input" aria-label="結束日期" />
-          <button id="btnApplyCustomDate" class="btn btn-primary btn-sm">套用</button>
+          <input type="date" id="inputStartDate" class="input" aria-label="Start Date" />
+          <span data-i18n="dateTo">to</span>
+          <input type="date" id="inputEndDate" class="input" aria-label="End Date" />
+          <button id="btnApplyCustomDate" class="btn btn-primary btn-sm" data-i18n="btnApply">Apply</button>
         </div>
       </div>
 
       <div class="filter-group">
-        <div class="segmented" id="sourceSegmented" role="group" aria-label="資料來源">
-          <button class="seg-btn active" data-source="all">全部資料</button>
-          <button class="seg-btn" data-source="live">僅即時攔截</button>
-          <button class="seg-btn" data-source="mock">模擬資料</button>
+        <div class="segmented" id="sourceSegmented" role="group" aria-label="Data Source">
+          <button class="seg-btn active" data-source="all" data-i18n="sourceAll">All Data</button>
+          <button class="seg-btn" data-source="live" data-i18n="sourceLive">Live Only</button>
+          <button class="seg-btn" data-source="mock" data-i18n="sourceMock">Mock Data</button>
         </div>
       </div>
     </section>
 
-    <!-- 動態偵測到的模型清單篩選 -->
-    <section class="model-chips-row" id="modelChipsContainer" aria-label="模型篩選">
-      <span class="chips-label">偵測模型：</span>
+    <!-- Dynamically Detected Models Filter -->
+    <section class="model-chips-row" id="modelChipsContainer" aria-label="Model Filter">
+      <span class="chips-label" data-i18n="modelsLabel">Models:</span>
     </section>
 
-    <!-- 1. 總覽數據卡片 (Summary Cards) -->
-    <section class="summary-grid" aria-label="總覽指標">
+    <!-- 1. Summary Cards -->
+    <section class="summary-grid" aria-label="Summary Metrics">
       <article class="card kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">總請求次數</span>
+          <span class="kpi-label" data-i18n="kpiRequestsLabel">Total Requests</span>
           <span id="deltaRequests" class="delta-badge">--</span>
         </div>
         <div id="kpiRequests" class="kpi-value">0</div>
         <div class="kpi-sub">
-          <span>成功率：<strong id="kpiSuccessRate">100%</strong></span>
-          <span id="kpiActiveModels">0 個模型</span>
+          <span><span data-i18n="kpiSuccessRateLabel">Success Rate:</span> <strong id="kpiSuccessRate">100%</strong></span>
+          <span id="kpiActiveModels">0 active models</span>
         </div>
       </article>
 
       <article class="card kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">總消耗 Token 數</span>
+          <span class="kpi-label" data-i18n="kpiTokensLabel">Total Tokens</span>
           <span id="deltaTokens" class="delta-badge">--</span>
         </div>
         <div id="kpiTotalTokens" class="kpi-value">0</div>
-        <div class="token-split-bar" aria-label="輸入與輸出 Token 比例">
+        <div class="token-split-bar" aria-label="Input and Output Token Ratio">
           <div id="splitBarIn" class="token-split-in" style="width: 75%"></div>
           <div id="splitBarOut" class="token-split-out" style="width: 25%"></div>
         </div>
         <div class="token-split-legend">
-          <span><i class="legend-swatch" style="background:#3b82f6"></i>輸入 <strong id="kpiInputTokens">0</strong></span>
-          <span><i class="legend-swatch" style="background:#10b981"></i>輸出 <strong id="kpiOutputTokens">0</strong></span>
+          <span><i class="legend-swatch" style="background:#3b82f6"></i><span data-i18n="labelInput">Input</span> <strong id="kpiInputTokens">0</strong></span>
+          <span><i class="legend-swatch" style="background:#10b981"></i><span data-i18n="labelOutput">Output</span> <strong id="kpiOutputTokens">0</strong></span>
         </div>
       </article>
 
       <article class="card kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">預估總花費 (USD)</span>
+          <span class="kpi-label" data-i18n="kpiCostLabel">Estimated Cost (USD)</span>
           <span id="deltaCost" class="delta-badge">--</span>
         </div>
         <div id="kpiCost" class="kpi-value">$0.0000</div>
         <div class="kpi-sub">
-          <span>平均單次：<strong id="kpiAvgCost">$0.0000</strong></span>
+          <span><span data-i18n="kpiAvgCostLabel">Avg / req:</span> <strong id="kpiAvgCost">$0.0000</strong></span>
           <span id="kpiDateRangeLabel">--</span>
         </div>
       </article>
 
       <article class="card kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">平均延遲時間</span>
+          <span class="kpi-label" data-i18n="kpiLatencyLabel">Average Latency</span>
           <span id="deltaLatency" class="delta-badge">--</span>
         </div>
         <div id="kpiLatency" class="kpi-value">0 ms</div>
         <div class="kpi-sub">
-          <span>含 Input / Output 全程耗時</span>
+          <span data-i18n="kpiLatencySub">End-to-end input &amp; output duration</span>
         </div>
       </article>
     </section>
 
-    <!-- 2. 各模型用量分佈 (Model Breakdown: Donut + Grouped Bar) -->
+    <!-- 2. Model Breakdown (Donut + Grouped Bar) -->
     <section class="charts-two-col">
       <article class="card">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">各模型佔比分佈</h2>
-            <div class="panel-subtitle">依模型統計請求佔比與 Token 消耗佔比</div>
+            <h2 class="panel-title" data-i18n="donutTitle">Model Distribution</h2>
+            <div class="panel-subtitle" data-i18n="donutSubtitle">Request share and token share across models</div>
           </div>
           <div class="segmented" id="donutMetricSeg">
-            <button class="seg-btn active" data-metric="tokens">Token 佔比</button>
-            <button class="seg-btn" data-metric="requests">請求佔比</button>
+            <button class="seg-btn active" data-metric="tokens" data-i18n="metricTokenShare">Token Share</button>
+            <button class="seg-btn" data-metric="requests" data-i18n="metricRequestShare">Request Share</button>
           </div>
         </div>
         <div class="donut-layout">
@@ -149,8 +153,8 @@
       <article class="card">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">各模型 Input / Output Token 比較</h2>
-            <div class="panel-subtitle">分組長條圖對照輸入與輸出 Token 消耗</div>
+            <h2 class="panel-title" data-i18n="barTitle">Input vs. Output Tokens by Model</h2>
+            <div class="panel-subtitle" data-i18n="barSubtitle">Grouped comparison of input and output token usage</div>
           </div>
         </div>
         <div class="chart-canvas-wrap">
@@ -159,28 +163,28 @@
       </article>
     </section>
 
-    <!-- 各模型統計摘要表 -->
+    <!-- Model Breakdown Summary Table -->
     <section class="card">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">模型用量明細統計</h2>
-          <div class="panel-subtitle">依總 Token 消耗排序之各模型彙總表現</div>
+          <h2 class="panel-title" data-i18n="breakdownTableTitle">Model Usage Breakdown</h2>
+          <div class="panel-subtitle" data-i18n="breakdownTableSubtitle">Aggregated model metrics sorted by total token consumption</div>
         </div>
       </div>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th>模型名稱</th>
-              <th>供應商</th>
-              <th class="num">請求次數</th>
-              <th class="num">請求佔比</th>
-              <th class="num">Input Tokens</th>
-              <th class="num">Output Tokens</th>
-              <th class="num">總 Tokens</th>
-              <th class="num">Token 佔比</th>
-              <th class="num">平均延遲</th>
-              <th class="num">預估費用 (USD)</th>
+              <th data-i18n="colModel">Model</th>
+              <th data-i18n="colProvider">Provider</th>
+              <th class="num" data-i18n="colRequests">Requests</th>
+              <th class="num" data-i18n="colReqShare">Req Share</th>
+              <th class="num" data-i18n="colInputTokens">Input Tokens</th>
+              <th class="num" data-i18n="colOutputTokens">Output Tokens</th>
+              <th class="num" data-i18n="colTotalTokens">Total Tokens</th>
+              <th class="num" data-i18n="colTokenShare">Token Share</th>
+              <th class="num" data-i18n="colAvgLatency">Avg Latency</th>
+              <th class="num" data-i18n="colEstCostUsd">Est. Cost (USD)</th>
             </tr>
           </thead>
           <tbody id="breakdownTableBody"></tbody>
@@ -188,26 +192,26 @@
       </div>
     </section>
 
-    <!-- 3. 時間趨勢圖 (Usage Trend) -->
+    <!-- 3. Usage Trend -->
     <section class="card">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">時間趨勢分析</h2>
-          <div id="trendSubtitle" class="panel-subtitle">顯示每日／每小時 Token 消耗量與 API 呼叫次數變化</div>
+          <h2 class="panel-title" data-i18n="trendTitle">Usage Trend</h2>
+          <div id="trendSubtitle" class="panel-subtitle" data-i18n="trendSubtitleDefault">Hourly / daily token usage and API request trends</div>
         </div>
         <div class="panel-controls">
-          <div class="segmented" id="trendGranularitySeg" title="時間顆粒度">
-            <button class="seg-btn active" data-granularity="auto">自動</button>
-            <button class="seg-btn" data-granularity="hour">每小時</button>
-            <button class="seg-btn" data-granularity="day">每日</button>
+          <div class="segmented" id="trendGranularitySeg" title="Granularity">
+            <button class="seg-btn active" data-granularity="auto" data-i18n="granAuto">Auto</button>
+            <button class="seg-btn" data-granularity="hour" data-i18n="granHour">Hourly</button>
+            <button class="seg-btn" data-granularity="day" data-i18n="granDay">Daily</button>
           </div>
-          <div class="segmented" id="trendMetricSeg" title="趨勢指標">
-            <button class="seg-btn active" data-metric="tokens">Token 消耗</button>
-            <button class="seg-btn" data-metric="requests">API 呼叫次數</button>
+          <div class="segmented" id="trendMetricSeg" title="Metric">
+            <button class="seg-btn active" data-metric="tokens" data-i18n="metricTokens">Tokens</button>
+            <button class="seg-btn" data-metric="requests" data-i18n="metricRequests">API Requests</button>
           </div>
-          <div class="segmented" id="trendModeSeg" title="檢視模式">
-            <button class="seg-btn active" data-mode="compare">各模型疊加</button>
-            <button class="seg-btn" data-mode="total">總量趨勢</button>
+          <div class="segmented" id="trendModeSeg" title="View Mode">
+            <button class="seg-btn active" data-mode="compare" data-i18n="modeCompare">Compare Models</button>
+            <button class="seg-btn" data-mode="total" data-i18n="modeTotal">Total Trend</button>
           </div>
         </div>
       </div>
@@ -216,16 +220,16 @@
       </div>
     </section>
 
-    <!-- 4. 詳細紀錄與匯出 (Detailed Logs & Export) -->
+    <!-- 4. Detailed Logs & Export -->
     <section class="card">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">詳細呼叫紀錄</h2>
-          <div id="logsCountSubtitle" class="panel-subtitle">支援關鍵字搜尋、欄位排序與一鍵匯出</div>
+          <h2 class="panel-title" data-i18n="logsTitle">Detailed Request Logs</h2>
+          <div id="logsCountSubtitle" class="panel-subtitle" data-i18n="logsSubtitleDefault">Search, sort by column, and export usage logs</div>
         </div>
         <div class="panel-controls">
-          <button id="btnExportCsv" class="btn btn-sm">匯出 CSV</button>
-          <button id="btnExportJson" class="btn btn-sm">匯出 JSON</button>
+          <button id="btnExportCsv" class="btn btn-sm" data-i18n="btnExportCsv">Export CSV</button>
+          <button id="btnExportJson" class="btn btn-sm" data-i18n="btnExportJson">Export JSON</button>
         </div>
       </div>
 
@@ -234,16 +238,16 @@
           type="search"
           id="inputSearchLogs"
           class="input search-input"
-          placeholder="搜尋模型名稱、專案、任務關鍵字或狀態..."
-          aria-label="搜尋明細紀錄"
+          placeholder="Search model, project, task, or status..."
+          aria-label="Search logs"
         />
         <div class="filter-group">
-          <label for="selectPageSize" style="font-size:12px;color:var(--text-secondary);">每頁顯示</label>
+          <label for="selectPageSize" data-i18n="rowsPerPageLabel" style="font-size:12px;color:var(--text-secondary);">Rows per page</label>
           <select id="selectPageSize" class="select">
-            <option value="10">10 筆</option>
-            <option value="15" selected>15 筆</option>
-            <option value="30">30 筆</option>
-            <option value="50">50 筆</option>
+            <option value="10" data-i18n="rows10">10 rows</option>
+            <option value="15" selected data-i18n="rows15">15 rows</option>
+            <option value="30" data-i18n="rows30">30 rows</option>
+            <option value="50" data-i18n="rows50">50 rows</option>
           </select>
         </div>
       </div>
@@ -252,14 +256,14 @@
         <table>
           <thead>
             <tr>
-              <th class="sortable sort-active" data-sort="timestamp">時間戳記<span class="sort-arrow">▼</span></th>
-              <th class="sortable" data-sort="modelName">模型名稱<span class="sort-arrow">⇅</span></th>
-              <th class="sortable" data-sort="projectName">任務／專案名稱<span class="sort-arrow">⇅</span></th>
-              <th class="sortable num" data-sort="inputTokens">Input Tokens<span class="sort-arrow">⇅</span></th>
-              <th class="sortable num" data-sort="outputTokens">Output Tokens<span class="sort-arrow">⇅</span></th>
-              <th class="sortable num" data-sort="latencyMs">延遲時間<span class="sort-arrow">⇅</span></th>
-              <th class="sortable num" data-sort="estimatedCostUsd">預估費用<span class="sort-arrow">⇅</span></th>
-              <th>狀態／來源</th>
+              <th class="sortable sort-active" data-sort="timestamp"><span data-i18n="colTimestamp">Timestamp</span><span class="sort-arrow">▼</span></th>
+              <th class="sortable" data-sort="modelName"><span data-i18n="colModel">Model</span><span class="sort-arrow">⇅</span></th>
+              <th class="sortable" data-sort="projectName"><span data-i18n="colTaskProject">Task / Project</span><span class="sort-arrow">⇅</span></th>
+              <th class="sortable num" data-sort="inputTokens"><span data-i18n="colInputTokens">Input Tokens</span><span class="sort-arrow">⇅</span></th>
+              <th class="sortable num" data-sort="outputTokens"><span data-i18n="colOutputTokens">Output Tokens</span><span class="sort-arrow">⇅</span></th>
+              <th class="sortable num" data-sort="latencyMs"><span data-i18n="colLatency">Latency</span><span class="sort-arrow">⇅</span></th>
+              <th class="sortable num" data-sort="estimatedCostUsd"><span data-i18n="colEstCost">Est. Cost</span><span class="sort-arrow">⇅</span></th>
+              <th data-i18n="colStatusSource">Status / Source</th>
             </tr>
           </thead>
           <tbody id="logsTableBody"></tbody>
@@ -267,43 +271,44 @@
       </div>
 
       <div class="pagination-bar">
-        <span id="paginationInfo">顯示第 0 - 0 筆，共 0 筆</span>
+        <span id="paginationInfo">Showing 0–0 of 0</span>
         <div class="pagination-controls">
-          <button id="btnPrevPage" class="btn btn-sm">上一頁</button>
+          <button id="btnPrevPage" class="btn btn-sm" data-i18n="btnPrev">Previous</button>
           <span id="pageIndicator" style="font-family:var(--font-mono);padding:0 6px;">1 / 1</span>
-          <button id="btnNextPage" class="btn btn-sm">下一頁</button>
+          <button id="btnNextPage" class="btn btn-sm" data-i18n="btnNext">Next</button>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- 資料管理與模型費率彈窗 -->
+  <!-- Data Management & Pricing Modal -->
   <div id="manageModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="modalTitle">資料管理與模型計費標準</h3>
-        <button id="btnCloseModal" class="btn btn-sm">關閉</button>
+        <h3 id="modalTitle" data-i18n="manageModalTitle">Data Management &amp; Model Pricing</h3>
+        <button id="btnCloseModal" class="btn btn-sm" data-i18n="btnClose">Close</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;">
         <div>
-          <div style="font-weight:600;margin-bottom:6px;">資料集管理</div>
+          <div style="font-weight:600;margin-bottom:6px;" data-i18n="datasetManagementTitle">Dataset Management</div>
           <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
-            本地 SQLite 儲存路徑：<code id="modalDbPath" style="font-family:var(--font-mono);word-break:break-all;">--</code>
+            <span data-i18n="sqlitePathLabel">Local SQLite path:</span>
+            <code id="modalDbPath" style="font-family:var(--font-mono);word-break:break-all;">--</code>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button id="btnResetMock" class="btn btn-sm">重建 30 天模擬資料</button>
-            <button id="btnClearMock" class="btn btn-sm">清除模擬資料</button>
-            <button id="btnClearLive" class="btn btn-sm" style="color:var(--danger);">清除即時紀錄</button>
+            <button id="btnResetMock" class="btn btn-sm" data-i18n="btnResetMock">Reset 30-Day Mock Data</button>
+            <button id="btnClearMock" class="btn btn-sm" data-i18n="btnClearMock">Clear Mock Data</button>
+            <button id="btnClearLive" class="btn btn-sm" data-i18n="btnClearLive" style="color:var(--danger);">Clear Live Logs</button>
           </div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:6px;">內建模型預估計費標準（美元 / 每百萬 Token）</div>
+          <div style="font-weight:600;margin-bottom:6px;" data-i18n="pricingCatalogTitle">Built-in Model Pricing Reference (USD per 1M Tokens)</div>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>模型</th>
-                  <th>供應商</th>
+                  <th data-i18n="colModel">Model</th>
+                  <th data-i18n="colProvider">Provider</th>
                   <th class="num">Input ($/1M)</th>
                   <th class="num">Output ($/1M)</th>
                 </tr>
@@ -316,22 +321,23 @@
     </div>
   </div>
 
-  <!-- 匯出結果提示彈窗（兼顧下載與一鍵複製） -->
+  <!-- Export Result Modal -->
   <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="exportModalTitle">報表匯出完成</h3>
-        <button id="btnCloseExportModal" class="btn btn-sm">關閉</button>
+        <h3 id="exportModalTitle" data-i18n="exportModalTitle">Export Complete</h3>
+        <button id="btnCloseExportModal" class="btn btn-sm" data-i18n="btnClose">Close</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div id="exportSummaryText" style="font-size:12.5px;color:var(--text-secondary);"></div>
         <div style="font-size:12px;">
-          本機儲存路徑：<code id="exportFilePath" style="font-family:var(--font-mono);word-break:break-all;">--</code>
+          <span data-i18n="exportPathLabel">Saved local path:</span>
+          <code id="exportFilePath" style="font-family:var(--font-mono);word-break:break-all;">--</code>
         </div>
         <textarea id="exportPreviewArea" class="input" rows="8" readonly style="width:100%;font-family:var(--font-mono);font-size:11.5px;resize:vertical;"></textarea>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button id="btnCopyExport" class="btn btn-sm">複製內容</button>
-          <button id="btnRedownloadExport" class="btn btn-primary btn-sm">再次下載檔案</button>
+          <button id="btnCopyExport" class="btn btn-sm" data-i18n="btnCopyExport">Copy Content</button>
+          <button id="btnRedownloadExport" class="btn btn-primary btn-sm" data-i18n="btnRedownloadExport">Download Again</button>
         </div>
       </div>
     </div>

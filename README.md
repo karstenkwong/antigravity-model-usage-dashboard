@@ -1,6 +1,8 @@
-# Antigravity 模型用量監控儀表板插件（Model Usage Dashboard）
+# Antigravity Model Usage Dashboard Plugin（模型用量監控儀表板）
 
-本插件遵循 **Antigravity 標準插件架構** 與 **MCP Apps（SEP-1865）** 規格，提供即時、全繁體中文、支援深淺色模式自動切換的 AI 模型用量監控與分析儀表板。
+An Antigravity **MCP App (SEP-1865)** plugin for real-time monitoring and analytics of AI model usage — featuring **English as the default UI language with a one-click switcher to Traditional Chinese (`EN | 繁中`)**, automatic Light/Dark theme synchronization, SQLite persistence, Lifecycle Hook usage middleware, and CSV/JSON export.
+
+本插件遵循 **Antigravity 標準插件架構** 與 **MCP Apps（SEP-1865）** 規格，預設介面為 **英文（English）**，點擊頂部工具列的 **`EN | 繁中`** 切換鍵即可即時切換至繁體中文（偏好會自動儲存於本地 SQLite）。
 
 ## 目錄結構
 

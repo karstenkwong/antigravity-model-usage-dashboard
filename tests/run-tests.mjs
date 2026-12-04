@@ -186,7 +186,10 @@ async function runAll() {
     const bytes = Buffer.byteLength(html, 'utf8');
     assert.ok(bytes > 200_000 && bytes < 10 * 1024 * 1024, `HTML 大小應介於 200KB ~ 10MB，實得 ${bytes}`);
     assert.ok(!html.includes('/*__INLINE_'), '不應殘留任何未替換的建置佔位符');
-    assert.ok(html.includes('模型用量監控儀表板'));
+    assert.ok(html.includes('<html lang="en">'), '預設語言應為英文 (en)');
+    assert.ok(html.includes('Model Usage Dashboard'));
+    assert.ok(html.includes('模型用量監控儀表板'), '應包含繁體中文切換語系');
+    assert.ok(html.includes('data-lang="zh-TW"'), '應包含切換繁體中文按鈕');
 
     // 驗證 module script 沒有語法錯誤
     const modMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
@@ -262,6 +265,14 @@ async function runAll() {
       const opened = await rpc('tools/call', { name: 'open_usage_dashboard', arguments: {} });
       assert.ok(!opened.result.isError);
       assert.ok(opened.result.structuredContent.summary.totalRequests > 0);
+      assert.equal(opened.result.structuredContent.meta.language, 'en');
+
+      // 切換語系至繁體中文並驗證持久化
+      const switched = await rpc('tools/call', { name: 'app_set_language', arguments: { language: 'zh-TW' } });
+      assert.ok(!switched.result.isError);
+      assert.equal(switched.result.structuredContent.language, 'zh-TW');
+      const reopened = await rpc('tools/call', { name: 'app_get_dashboard_data', arguments: {} });
+      assert.equal(reopened.result.structuredContent.meta.language, 'zh-TW');
 
       // 透過工具寫入新事件
       const logged = await rpc('tools/call', {

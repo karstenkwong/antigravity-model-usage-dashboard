@@ -94,8 +94,8 @@ const TOOLS = [
       },
       'com.google.antigravity/ui': {
         entrypoints: [
-          { type: 'aux_pane', title: '模型用量儀表板' },
-          { type: 'global', title: '模型用量儀表板' },
+          { type: 'aux_pane', title: 'Model Usage Dashboard' },
+          { type: 'global', title: 'Model Usage Dashboard' },
         ],
       },
     },
@@ -210,6 +210,22 @@ const TOOLS = [
     title: '取得模型費率參考表（App 專用）',
     description: '回傳內建模型每百萬 Token 計費標準。',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    _meta: {
+      ui: { visibility: ['app'] },
+    },
+  },
+  {
+    name: 'app_set_language',
+    title: 'Set dashboard UI language (App Only)',
+    description: 'Persists the user-selected dashboard UI language (en or zh-TW) in local SQLite metadata.',
+    inputSchema: {
+      type: 'object',
+      required: ['language'],
+      properties: {
+        language: { type: 'string', enum: ['en', 'zh-TW'] },
+      },
+      additionalProperties: false,
+    },
     _meta: {
       ui: { visibility: ['app'] },
     },
@@ -365,7 +381,7 @@ async function handleToolCall(name, args = {}) {
         const saved = await middleware.recordUsage({
           model: picked,
           projectName: 'antigravity-live-demo',
-          taskName: '即時攔截器測試呼叫（Usage Logger）',
+          taskName: 'Live middleware test invocation (Usage Logger)',
           inputTokens: inTok,
           outputTokens: outTok,
           latencyMs: lat,
@@ -373,7 +389,7 @@ async function handleToolCall(name, args = {}) {
           source: 'live',
           metadata: { injectedFromDashboard: true },
         });
-        message = `已寫入即時事件：${saved.modelName}（${saved.totalTokens.toLocaleString('en-US')} Tokens）`;
+        message = `Logged live event: ${saved.modelName} (${saved.totalTokens.toLocaleString('en-US')} Tokens)`;
       } else {
         throw new Error(`不支援的操作：${action}`);
       }
@@ -387,6 +403,15 @@ async function handleToolCall(name, args = {}) {
       return {
         content: [{ type: 'text', text: `共 ${MODEL_CATALOG.length} 種預設模型費率` }],
         structuredContent: { models: MODEL_CATALOG },
+      };
+    }
+
+    case 'app_set_language': {
+      const lang = args.language === 'zh-TW' ? 'zh-TW' : 'en';
+      store.setMeta('ui_language', lang);
+      return {
+        content: [{ type: 'text', text: `UI language updated to ${lang}` }],
+        structuredContent: { ok: true, language: lang },
       };
     }
 

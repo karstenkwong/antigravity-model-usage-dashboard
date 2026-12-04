@@ -72,18 +72,18 @@ const MOCK_MODELS = [
 ];
 
 const MOCK_TASKS = [
-  { project: 'antigravity-console', task: '儀表板響應式網格與深色模式重構' },
-  { project: 'antigravity-console', task: 'MCP App 訊息橋接層除錯與效能分析' },
-  { project: 'order-gateway', task: 'OAuth2 Token 自動更新機制實作' },
-  { project: 'order-gateway', task: 'API 限流中介層單元測試補齊' },
-  { project: 'analytics-pipeline', task: 'SQLite WAL 並發查詢索引調校' },
-  { project: 'analytics-pipeline', task: '每日報表匯出 CSV 編碼修正' },
-  { project: 'design-system', task: '繁體中文排版與圖表配色規範整理' },
-  { project: 'mobile-companion', task: '推播通知狀態機重構與邊界檢查' },
-  { project: 'docs-hub', task: '外掛開發指南與 SDK 範例撰寫' },
-  { project: 'billing-engine', task: '多模型計費費率表驗證與對帳腳本' },
-  { project: 'search-indexer', task: '語意檢索向量分段策略評估' },
-  { project: 'devops-toolkit', task: 'CI/CD 建置快取最佳化與腳本審閱' },
+  { project: 'antigravity-console', task: 'Dashboard responsive grid & dark mode refactor' },
+  { project: 'antigravity-console', task: 'MCP App message bridge debugging & profiling' },
+  { project: 'order-gateway', task: 'OAuth2 token auto-refresh implementation' },
+  { project: 'order-gateway', task: 'API rate-limiter middleware unit test coverage' },
+  { project: 'analytics-pipeline', task: 'SQLite WAL concurrent query index tuning' },
+  { project: 'analytics-pipeline', task: 'Daily CSV export UTF-8 BOM encoding fix' },
+  { project: 'design-system', task: 'Typography & chart color palette standardization' },
+  { project: 'mobile-companion', task: 'Push notification state machine edge-case fix' },
+  { project: 'docs-hub', task: 'Plugin developer guide & SDK code examples' },
+  { project: 'billing-engine', task: 'Multi-model token pricing reconciliation script' },
+  { project: 'search-indexer', task: 'Semantic vector chunking strategy evaluation' },
+  { project: 'devops-toolkit', task: 'CI/CD build cache optimization & script review' },
 ];
 
 function pickWeighted(rng, items) {
