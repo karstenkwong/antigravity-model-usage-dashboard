@@ -1,4 +1,5 @@
 import { getModelColor } from './pricing.mjs';
+import { computeUsageLimits } from './limits.mjs';
 
 const MS_HOUR = 60 * 60 * 1000;
 const MS_DAY = 24 * MS_HOUR;
@@ -297,8 +298,14 @@ export function computeDashboardPayload(store, options = {}) {
   const offset = (safePage - 1) * safePageSize;
   const pagedRows = tableRows.slice(offset, offset + safePageSize);
 
+  const limits = computeUsageLimits(store, {
+    models: Array.from(selectedSet),
+    nowMs,
+  });
+
   return {
     summary: { ...summary, deltas },
+    limits,
     availableModels,
     modelBreakdown,
     trend,

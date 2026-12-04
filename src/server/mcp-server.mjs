@@ -17,6 +17,7 @@ import { UsageStore, resolveDefaultDataDir } from '../core/storage.mjs';
 import { UsageLoggerMiddleware } from '../core/middleware.mjs';
 import { ensureMockDataSeeded, generateMockUsageEvents } from '../core/mock-data.mjs';
 import { computeDashboardPayload, getExportRows, serializeToCsv, serializeToJson } from '../core/analytics.mjs';
+import { computeUsageLimits, saveLimitConfig, saveLimitCalibration, formatResetCountdown } from '../core/limits.mjs';
 import { MODEL_CATALOG } from '../core/pricing.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -62,7 +63,7 @@ const TOOLS = [
     name: 'open_usage_dashboard',
     title: '模型用量儀表板',
     description:
-      '開啟 Antigravity 模型用量監控儀表板（支援側邊欄分頁與全頁檢視），即時分析各 AI 模型的請求次數、Input/Output Token 消耗、時間趨勢、延遲與預估花費。所有參數皆為選填。',
+      '開啟 Antigravity 模型用量監控儀表板（支援側邊欄分頁與全頁檢視），即時顯示 5 小時限額與每週限額（5h / Weekly Limit）進度，並分析各 AI 模型的請求次數、Input/Output Token 消耗、時間趨勢、延遲與預估花費。所有參數皆為選填。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -103,7 +104,7 @@ const TOOLS = [
   {
     name: 'get_usage_summary',
     title: '查詢模型用量摘要',
-    description: '查詢指定時間範圍內各 AI 模型的請求次數、Token 消耗量、平均延遲與預估總費用摘要。',
+    description: '查詢指定時間範圍內各 AI 模型的請求次數、Token 消耗量、平均延遲、預估總費用摘要，以及 5 小時與每週限額（5h / Weekly Limit）使用狀態。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -230,10 +231,88 @@ const TOOLS = [
       ui: { visibility: ['app'] },
     },
   },
+  {
+    name: 'set_usage_limits',
+    title: '設定 5 小時與每週限額容量',
+    description:
+      '設定或重設模型用量儀表板各模型池（Gemini Models / Claude & GPT）的 5 小時限額與每週限額本地容量門檻，支援切換計量單位（tokens / requests / cost）並持久化於本地 SQLite。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        metric: {
+          type: 'string',
+          enum: ['tokens', 'requests', 'cost'],
+          description: '限額計量單位：tokens、requests 或 cost (USD)',
+        },
+        fiveHourTokens: { type: 'number', description: 'Gemini 5 小時 Token 容量' },
+        fiveHourRequests: { type: 'number', description: 'Gemini 5 小時請求次數容量' },
+        fiveHourCostUsd: { type: 'number', description: 'Gemini 5 小時費用容量（USD）' },
+        weeklyTokens: { type: 'number', description: 'Gemini 每週（7 天）Token 容量' },
+        weeklyRequests: { type: 'number', description: 'Gemini 每週（7 天）請求次數容量' },
+        weeklyCostUsd: { type: 'number', description: 'Gemini 每週（7 天）費用容量（USD）' },
+        geminiFiveHourTokens: { type: 'number', description: 'Gemini Models 5 小時 Token 容量' },
+        geminiFiveHourRequests: { type: 'number', description: 'Gemini Models 5 小時請求次數容量' },
+        geminiFiveHourCostUsd: { type: 'number', description: 'Gemini Models 5 小時費用容量（USD）' },
+        geminiWeeklyTokens: { type: 'number', description: 'Gemini Models 每週 Token 容量' },
+        geminiWeeklyRequests: { type: 'number', description: 'Gemini Models 每週請求次數容量' },
+        geminiWeeklyCostUsd: { type: 'number', description: 'Gemini Models 每週費用容量（USD）' },
+        claudeGptFiveHourTokens: { type: 'number', description: 'Claude & GPT 5 小時 Token 容量' },
+        claudeGptFiveHourRequests: { type: 'number', description: 'Claude & GPT 5 小時請求次數容量' },
+        claudeGptFiveHourCostUsd: { type: 'number', description: 'Claude & GPT 5 小時費用容量（USD）' },
+        claudeGptWeeklyTokens: { type: 'number', description: 'Claude & GPT 每週 Token 容量' },
+        claudeGptWeeklyRequests: { type: 'number', description: 'Claude & GPT 每週請求次數容量' },
+        claudeGptWeeklyCostUsd: { type: 'number', description: 'Claude & GPT 每週費用容量（USD）' },
+        resetDefaults: { type: 'boolean', description: '若為 true，重設為預設限額容量' },
+      },
+      additionalProperties: false,
+    },
+    _meta: {
+      ui: { visibility: ['model', 'app'] },
+    },
+  },
+  {
+    name: 'calibrate_usage_limits',
+    title: '校準 Antigravity 限額快照',
+    description:
+      '將 Antigravity 原生 Usage 視窗顯示的剩餘百分比（% left）與重置倒數時間（如 Gemini Weekly 72% left, Resets in 5d 18h；5h 80% left, Resets in 51m）同步校準至儀表板，並自動依後續即時用量推算剩餘額度。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        geminiWeeklyLeftPct: { type: 'number', description: 'Gemini Models 每週限額剩餘百分比 (0-100)' },
+        geminiWeeklyResetDays: { type: 'number', description: 'Gemini 每週限額重置倒數：天數' },
+        geminiWeeklyResetHours: { type: 'number', description: 'Gemini 每週限額重置倒數：小時' },
+        geminiWeeklyResetMinutes: { type: 'number', description: 'Gemini 每週限額重置倒數：分鐘' },
+        gemini5hLeftPct: { type: 'number', description: 'Gemini Models 5 小時限額剩餘百分比 (0-100)' },
+        gemini5hResetHours: { type: 'number', description: 'Gemini 5 小時限額重置倒數：小時' },
+        gemini5hResetMinutes: { type: 'number', description: 'Gemini 5 小時限額重置倒數：分鐘' },
+        claudeGptWeeklyLeftPct: { type: 'number', description: 'Claude & GPT 每週限額剩餘百分比 (0-100)' },
+        claudeGptWeeklyResetDays: { type: 'number', description: 'Claude & GPT 每週限額重置倒數：天數' },
+        claudeGptWeeklyResetHours: { type: 'number', description: 'Claude & GPT 每週限額重置倒數：小時' },
+        claudeGptWeeklyResetMinutes: { type: 'number', description: 'Claude & GPT 每週限額重置倒數：分鐘' },
+        claudeGpt5hLeftPct: { type: 'number', description: 'Claude & GPT 5 小時限額剩餘百分比 (0-100)' },
+        claudeGpt5hResetHours: { type: 'number', description: 'Claude & GPT 5 小時限額重置倒數：小時' },
+        claudeGpt5hResetMinutes: { type: 'number', description: 'Claude & GPT 5 小時限額重置倒數：分鐘' },
+        clearCalibration: { type: 'boolean', description: '若為 true，清除所有校準快照並回復純本地即時估算' },
+      },
+      additionalProperties: false,
+    },
+    _meta: {
+      ui: { visibility: ['model', 'app'] },
+    },
+  },
 ];
 
+function formatPoolWindowLine(label, win) {
+  if (!win) return '';
+  const resetStr = win.resetsAtMs
+    ? `Resets in ${formatResetCountdown(win.resetInMs, 'en')}`
+    : 'Full quota';
+  const tag = win.calibrated ? 'Calibrated' : 'Live Est.';
+  return `  - ${label}: ${win.leftPct}% left (${resetStr} | ${tag})`;
+}
+
 function formatTextSummary(payload) {
-  const { summary, modelBreakdown, meta } = payload;
+  const { summary, limits, modelBreakdown, meta } = payload;
   const topModels = modelBreakdown
     .slice(0, 4)
     .map(
@@ -242,12 +321,26 @@ function formatTextSummary(payload) {
     )
     .join('\n');
 
+  const limitLines = limits?.pools
+    ? [
+        '',
+        '限額狀態（僅計入 Live 即時用量）：',
+        '• Gemini Models：',
+        formatPoolWindowLine('Weekly limit (每週限額)', limits.pools.gemini.weekly),
+        formatPoolWindowLine('5h limit (5 小時限額)', limits.pools.gemini.fiveHour),
+        '• Claude and GPT models：',
+        formatPoolWindowLine('Weekly limit (每週限額)', limits.pools.claudeGpt.weekly),
+        formatPoolWindowLine('5h limit (5 小時限額)', limits.pools.claudeGpt.fiveHour),
+      ]
+    : [];
+
   return [
     `模型用量摘要（${meta.startDate} ~ ${meta.endDate}｜來源：${meta.source}）`,
     `• 總請求次數：${summary.totalRequests.toLocaleString('en-US')} 次（成功率 ${summary.successRate}%）`,
     `• 總 Token 消耗：${summary.totalTokens.toLocaleString('en-US')}（Input: ${summary.inputTokens.toLocaleString('en-US')} / Output: ${summary.outputTokens.toLocaleString('en-US')}）`,
     `• 預估總費用：$${summary.estimatedCostUsd.toFixed(4)} USD`,
     `• 平均延遲：${summary.avgLatencyMs} ms`,
+    ...limitLines,
     topModels ? `\n主要模型分佈：\n${topModels}` : '\n目前篩選條件下尚無模型紀錄。',
   ].join('\n');
 }
@@ -282,6 +375,7 @@ async function handleToolCall(name, args = {}) {
         content: [{ type: 'text', text: formatTextSummary(payload) }],
         structuredContent: {
           summary: payload.summary,
+          limits: payload.limits,
           modelBreakdown: payload.modelBreakdown,
           meta: payload.meta,
         },
@@ -412,6 +506,52 @@ async function handleToolCall(name, args = {}) {
       return {
         content: [{ type: 'text', text: `UI language updated to ${lang}` }],
         structuredContent: { ok: true, language: lang },
+      };
+    }
+
+    case 'set_usage_limits': {
+      const config = saveLimitConfig(store, args);
+      const limits = computeUsageLimits(store, { config });
+      return {
+        content: [
+          {
+            type: 'text',
+            text: [
+              `Updated local usage limit capacities (metric: ${config.metric}):`,
+              'Gemini Models:',
+              formatPoolWindowLine('Weekly limit', limits.pools.gemini.weekly),
+              formatPoolWindowLine('5h limit', limits.pools.gemini.fiveHour),
+              'Claude and GPT models:',
+              formatPoolWindowLine('Weekly limit', limits.pools.claudeGpt.weekly),
+              formatPoolWindowLine('5h limit', limits.pools.claudeGpt.fiveHour),
+            ].join('\n'),
+          },
+        ],
+        structuredContent: { ok: true, config, limits },
+      };
+    }
+
+    case 'calibrate_usage_limits': {
+      const calibration = saveLimitCalibration(store, args);
+      const limits = computeUsageLimits(store, { calibration });
+      return {
+        content: [
+          {
+            type: 'text',
+            text: args.clearCalibration
+              ? 'Cleared Antigravity quota calibration; reverted to live local estimates.'
+              : [
+                  'Calibrated Antigravity usage quota snapshot:',
+                  'Gemini Models:',
+                  formatPoolWindowLine('Weekly limit', limits.pools.gemini.weekly),
+                  formatPoolWindowLine('5h limit', limits.pools.gemini.fiveHour),
+                  'Claude and GPT models:',
+                  formatPoolWindowLine('Weekly limit', limits.pools.claudeGpt.weekly),
+                  formatPoolWindowLine('5h limit', limits.pools.claudeGpt.fiveHour),
+                ].join('\n'),
+          },
+        ],
+        structuredContent: { ok: true, calibration, limits },
       };
     }
 

@@ -75,6 +75,122 @@
       <span class="chips-label" data-i18n="modelsLabel">Models:</span>
     </section>
 
+    <!-- 0. Usage Quota Limits (Antigravity Two-Pool: Gemini Models / Claude & GPT Models) -->
+    <section class="limits-section" aria-label="Usage Limits">
+      <div class="limits-section-header">
+        <div class="limits-title-wrap">
+          <h2 class="panel-title" data-i18n="limitsSectionTitle">Usage</h2>
+          <span id="limitsScopeBadge" class="badge badge-live" data-i18n="limitsScopeLiveOnly">Live Only</span>
+          <span id="limitsCalibBadge" class="badge badge-mock" data-i18n="limitsModeEstimate">Live Estimate</span>
+        </div>
+        <div class="panel-controls">
+          <div class="segmented" id="limitMetricSeg" role="group" aria-label="Limit Metric">
+            <button class="seg-btn active" data-limit-metric="tokens" data-i18n="limitMetricTokens">Tokens</button>
+            <button class="seg-btn" data-limit-metric="requests" data-i18n="limitMetricRequests">Requests</button>
+            <button class="seg-btn" data-limit-metric="cost" data-i18n="limitMetricCost">Cost</button>
+          </div>
+          <button id="btnCalibrateLimits" class="btn btn-primary btn-sm" data-i18n="btnCalibrateLimits" data-i18n-title="btnCalibrateLimitsTitle" title="Sync remaining % and reset timers from Antigravity's Usage popover">Calibrate</button>
+          <button id="btnConfigureLimits" class="btn btn-sm" data-i18n="btnConfigureLimits" data-i18n-title="btnConfigureLimitsTitle" title="Configure local fallback capacities per model pool">Capacities</button>
+        </div>
+      </div>
+
+      <div class="limits-grid">
+        <!-- Pool 1: Gemini Models -->
+        <article class="card pool-card" id="poolCardGemini">
+          <div class="pool-card-header">
+            <div class="pool-title-group">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span class="pool-card-title" data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+            <span id="geminiPoolTag" class="pool-mode-pill" data-i18n="poolTagLiveEst">Live Est.</span>
+          </div>
+
+          <div class="quota-rows">
+            <!-- Gemini Weekly -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limitWeekRowLabel">Weekly limit</div>
+                <div id="geminiWeekReset" class="quota-row-reset">--</div>
+                <div id="geminiWeekMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="geminiWeekLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="geminiWeekRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Gemini 5h -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limit5hRowLabel">5h limit</div>
+                <div id="gemini5hReset" class="quota-row-reset">--</div>
+                <div id="gemini5hMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="gemini5hLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="gemini5hRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="geminiPoolFooter" class="pool-card-footer"></div>
+        </article>
+
+        <!-- Pool 2: Claude and GPT models -->
+        <article class="card pool-card" id="poolCardClaudeGpt">
+          <div class="pool-card-header">
+            <div class="pool-title-group">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span class="pool-card-title" data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+            <span id="claudeGptPoolTag" class="pool-mode-pill" data-i18n="poolTagLiveEst">Live Est.</span>
+          </div>
+
+          <div class="quota-rows">
+            <!-- Claude & GPT Weekly -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limitWeekRowLabel">Weekly limit</div>
+                <div id="claudeGptWeekReset" class="quota-row-reset">--</div>
+                <div id="claudeGptWeekMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="claudeGptWeekLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="claudeGptWeekRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Claude & GPT 5h -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limit5hRowLabel">5h limit</div>
+                <div id="claudeGpt5hReset" class="quota-row-reset">--</div>
+                <div id="claudeGpt5hMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="claudeGpt5hLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="claudeGpt5hRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="claudeGptPoolFooter" class="pool-card-footer"></div>
+        </article>
+      </div>
+    </section>
+
     <!-- 1. Summary Cards -->
     <section class="summary-grid" aria-label="Summary Metrics">
       <article class="card kpi-card">
@@ -279,6 +395,212 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Calibrate & Configure Quota Limits Modal -->
+  <div id="limitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="limitsModalTitle">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="limitsModalTitle" data-i18n="limitsModalTitle">Calibrate &amp; Configure Usage Limits</h3>
+        <button id="btnCloseLimitsModal" class="btn btn-sm" data-i18n="btnClose">Close</button>
+      </div>
+
+      <div class="segmented" id="limitsModalTabs" style="margin-bottom:14px;">
+        <button class="seg-btn active" data-modal-tab="calibrate" data-i18n="tabCalibrate">Sync from Antigravity</button>
+        <button class="seg-btn" data-modal-tab="capacities" data-i18n="tabCapacities">Local Capacities</button>
+      </div>
+
+      <!-- Tab 1: Calibrate Snapshot -->
+      <div id="panelTabCalibrate" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--text-secondary);" data-i18n="calibModalDesc">
+          Enter the remaining % and reset timers shown in Antigravity's native Usage popover. New live requests automatically decrement your calibrated quota, and expired timers automatically reset to 100%.
+        </div>
+
+        <div class="limit-form-grid">
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limitWeekRowLabel">Weekly limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibGeminiWeekPct" class="input" min="0" max="100" step="1" placeholder="72" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibDaysLabel">Days</span>
+                  <input type="number" id="calibGeminiWeekDays" class="input" min="0" max="7" step="1" placeholder="5" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibGeminiWeekHours" class="input" min="0" max="23" step="1" placeholder="18" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limit5hRowLabel">5h limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibGemini5hPct" class="input" min="0" max="100" step="1" placeholder="80" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibGemini5hHours" class="input" min="0" max="5" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibMinsLabel">Mins</span>
+                  <input type="number" id="calibGemini5hMins" class="input" min="0" max="59" step="1" placeholder="51" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limitWeekRowLabel">Weekly limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibClaudeWeekPct" class="input" min="0" max="100" step="1" placeholder="100" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibDaysLabel">Days</span>
+                  <input type="number" id="calibClaudeWeekDays" class="input" min="0" max="7" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibClaudeWeekHours" class="input" min="0" max="23" step="1" placeholder="0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limit5hRowLabel">5h limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibClaude5hPct" class="input" min="0" max="100" step="1" placeholder="100" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibClaude5hHours" class="input" min="0" max="5" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibMinsLabel">Mins</span>
+                  <input type="number" id="calibClaude5hMins" class="input" min="0" max="59" step="1" placeholder="0" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button id="btnClearCalibration" class="btn btn-sm" data-i18n="btnClearCalibration">Clear Calibration</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCancelCalibration" class="btn btn-sm" data-i18n="btnCancel">Cancel</button>
+            <button id="btnApplyCalibration" class="btn btn-primary btn-sm" data-i18n="btnApplyCalibration">Apply Calibration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Local Capacities -->
+      <div id="panelTabCapacities" style="display:none;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--text-secondary);" data-i18n="limitsModalDesc">
+          Configure local fallback pool capacities used to estimate remaining % when uncalibrated or when computing post-calibration live burn.
+        </div>
+
+        <div class="limit-form-row">
+          <label for="selectLimitMetric" class="limit-form-label" data-i18n="limitsPrimaryMetricLabel">Primary Limit Metric</label>
+          <select id="selectLimitMetric" class="select">
+            <option value="tokens" data-i18n="limitMetricTokens">Tokens</option>
+            <option value="requests" data-i18n="limitMetricRequests">Requests</option>
+            <option value="cost" data-i18n="limitMetricCostUsd">Cost (USD)</option>
+          </select>
+        </div>
+
+        <div class="limit-form-grid">
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+            <label class="limit-field">
+              <span data-i18n="limitField5hTokens">5h Token Capacity</span>
+              <input type="number" id="inputGemini5hTokens" class="input" min="1" step="50000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekTokens">Weekly Token Capacity</span>
+              <input type="number" id="inputGeminiWeekTokens" class="input" min="1" step="250000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hRequests">5h Request Capacity</span>
+              <input type="number" id="inputGemini5hRequests" class="input" min="1" step="10" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekRequests">Weekly Request Capacity</span>
+              <input type="number" id="inputGeminiWeekRequests" class="input" min="1" step="50" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hCost">5h Cost Capacity (USD)</span>
+              <input type="number" id="inputGemini5hCost" class="input" min="0.01" step="1" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekCost">Weekly Cost Capacity (USD)</span>
+              <input type="number" id="inputGeminiWeekCost" class="input" min="0.01" step="5" />
+            </label>
+          </div>
+
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+            <label class="limit-field">
+              <span data-i18n="limitField5hTokens">5h Token Capacity</span>
+              <input type="number" id="inputClaude5hTokens" class="input" min="1" step="50000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekTokens">Weekly Token Capacity</span>
+              <input type="number" id="inputClaudeWeekTokens" class="input" min="1" step="250000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hRequests">5h Request Capacity</span>
+              <input type="number" id="inputClaude5hRequests" class="input" min="1" step="10" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekRequests">Weekly Request Capacity</span>
+              <input type="number" id="inputClaudeWeekRequests" class="input" min="1" step="50" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hCost">5h Cost Capacity (USD)</span>
+              <input type="number" id="inputClaude5hCost" class="input" min="0.01" step="1" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekCost">Weekly Cost Capacity (USD)</span>
+              <input type="number" id="inputClaudeWeekCost" class="input" min="0.01" step="5" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button id="btnResetLimits" class="btn btn-sm" data-i18n="btnResetLimits">Reset Defaults</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCancelLimits" class="btn btn-sm" data-i18n="btnCancel">Cancel</button>
+            <button id="btnSaveLimits" class="btn btn-primary btn-sm" data-i18n="btnSaveLimits">Save Capacities</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Data Management & Pricing Modal -->

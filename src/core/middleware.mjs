@@ -236,9 +236,10 @@ export class UsageLoggerMiddleware {
 
     const userInput = payload?.lastUserInput || pending?.last_user_input || '';
     // 若尚未取得原生 API 精確計數，依對話紀錄增量與輸入長度估算 Input / Output Token
-    const baseContextTokens = Math.max(250, Math.round((pending?.transcript_size || 1200) / 5));
+    // 註：transcript.jsonl 包含大量 JSON 結構與快取前綴，避免每回合重複累加膨脹，採合理上限估算增量上下文
+    const baseContextTokens = Math.min(18000, Math.max(250, Math.round((pending?.transcript_size || 1200) / 16)));
     const inputTokens = baseContextTokens + estimateTokensFromText(userInput);
-    const outputTokens = Math.max(64, Math.round(estimateTokensFromText(deltaText) * 0.65) || 180);
+    const outputTokens = Math.max(64, Math.round(estimateTokensFromText(deltaText) * 0.55) || 180);
 
     const status =
       payload?.terminationReason === 'ERROR' || payload?.error

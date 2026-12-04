@@ -130,6 +130,68 @@ const I18N = {
     toastActionErr: ({ msg }) => `Action failed: ${msg}`,
     toastFallbackPreview: 'MCP host unavailable, switched to standalone preview mode',
     toastLangSwitched: 'Switched language to English',
+    limitsSectionTitle: 'Usage',
+    limitsScopeLiveOnly: 'Live Only',
+    limitsModeCalibrated: 'Calibrated',
+    limitsModeEstimate: 'Live Estimate',
+    limitMetricTokens: 'Tokens',
+    limitMetricRequests: 'Requests',
+    limitMetricCost: 'Cost',
+    limitMetricCostUsd: 'Cost (USD)',
+    btnCalibrateLimits: 'Calibrate',
+    btnCalibrateLimitsTitle: "Sync remaining % and reset timers from Antigravity's Usage popover",
+    btnConfigureLimits: 'Capacities',
+    btnConfigureLimitsTitle: 'Configure local fallback capacities per model pool',
+    poolGeminiTitle: 'Gemini Models',
+    poolClaudeGptTitle: 'Claude and GPT models',
+    poolTagCalibrated: 'Calibrated',
+    poolTagLiveEst: 'Live Est.',
+    limitWeekRowLabel: 'Weekly limit',
+    limit5hRowLabel: '5h limit',
+    limitLeftFmt: ({ pct }) => `${pct}% left`,
+    limitResetInFmt: ({ time }) => `Resets in ${time}`,
+    limitResetReady: 'Full quota available',
+    limitResetAtTooltip: ({ ts }) => `Resets at ${ts}`,
+    limitResettingNow: 'Resetting now',
+    limitRowMetaFmt: ({ reqs, tok, cost }) => `${reqs} reqs · ${tok} tok · ${cost}`,
+    limitRowMetaIdle: 'No live usage in window',
+    poolFooterCalibrated: ({ ago, delta }) =>
+      delta > 0 ? `Synced ${ago} · +${delta} live reqs since sync` : `Synced ${ago}`,
+    poolFooterUncalibrated: 'Live-only local estimate · Click Calibrate to match Antigravity',
+    agoJustNow: 'just now',
+    agoMins: ({ m }) => `${m}m ago`,
+    agoHours: ({ h }) => `${h}h ago`,
+    agoDays: ({ d }) => `${d}d ago`,
+    limitsModalTitle: 'Calibrate & Configure Usage Limits',
+    tabCalibrate: 'Sync from Antigravity',
+    tabCapacities: 'Local Capacities',
+    calibModalDesc:
+      "Enter the remaining % and reset timers shown in Antigravity's native Usage popover. New live requests automatically decrement your calibrated quota, and expired timers automatically reset to 100%.",
+    calibLeftPctLabel: '% left',
+    calibDaysLabel: 'Days',
+    calibHoursLabel: 'Hours',
+    calibMinsLabel: 'Mins',
+    btnClearCalibration: 'Clear Calibration',
+    btnApplyCalibration: 'Apply Calibration',
+    limitsModalDesc:
+      'Configure local fallback pool capacities used to estimate remaining % when uncalibrated or when computing post-calibration live burn.',
+    limitsPrimaryMetricLabel: 'Primary Limit Metric',
+    limitField5hTokens: '5h Token Capacity',
+    limitFieldWeekTokens: 'Weekly Token Capacity',
+    limitField5hRequests: '5h Request Capacity',
+    limitFieldWeekRequests: 'Weekly Request Capacity',
+    limitField5hCost: '5h Cost Capacity (USD)',
+    limitFieldWeekCost: 'Weekly Cost Capacity (USD)',
+    btnResetLimits: 'Reset Defaults',
+    btnCancel: 'Cancel',
+    btnSaveLimits: 'Save Capacities',
+    toastLimitsSaved: 'Saved local pool capacities',
+    toastLimitsReset: 'Reset pool capacities to defaults',
+    toastCalibrationApplied: 'Synced quota snapshot with Antigravity',
+    toastCalibrationCleared: 'Cleared calibration; using live local estimates',
+    toastLimitsMetricSwitched: ({ metric }) => `Switched limit tracking metric to ${metric}`,
+    toastInvalidLimit: 'Please enter valid positive numbers for all capacity fields',
+    toastInvalidCalibration: 'Please enter a valid remaining % (0–100) for at least one window',
   },
   'zh-TW': {
     docTitle: 'Antigravity 模型用量監控儀表板',
@@ -257,6 +319,67 @@ const I18N = {
     toastActionErr: ({ msg }) => `操作失敗：${msg}`,
     toastFallbackPreview: '無法連線至 MCP 宿主，已切換獨立預覽模式',
     toastLangSwitched: '已切換介面語言為繁體中文',
+    limitsSectionTitle: '用量限額',
+    limitsScopeLiveOnly: '僅即時用量',
+    limitsModeCalibrated: '已與 Antigravity 校準',
+    limitsModeEstimate: '本地即時估算',
+    limitMetricTokens: 'Tokens',
+    limitMetricRequests: '請求次數',
+    limitMetricCost: '費用',
+    limitMetricCostUsd: '費用 (USD)',
+    btnCalibrateLimits: '同步校準',
+    btnCalibrateLimitsTitle: '填入 Antigravity 原生 Usage 視窗的剩餘 % 與重置倒數進行校準',
+    btnConfigureLimits: '容量設定',
+    btnConfigureLimitsTitle: '設定各模型池的本地預估容量門檻',
+    poolGeminiTitle: 'Gemini 模型',
+    poolClaudeGptTitle: 'Claude 與 GPT 模型',
+    poolTagCalibrated: '已校準',
+    poolTagLiveEst: '即時估算',
+    limitWeekRowLabel: '每週限額 (Weekly)',
+    limit5hRowLabel: '5 小時限額 (5h)',
+    limitLeftFmt: ({ pct }) => `剩餘 ${pct}%`,
+    limitResetInFmt: ({ time }) => `${time}後重置`,
+    limitResetReady: '目前額度全滿',
+    limitResetAtTooltip: ({ ts }) => `預計於 ${ts} 重置`,
+    limitResettingNow: '即將重置',
+    limitRowMetaFmt: ({ reqs, tok, cost }) => `${reqs} 次 · ${tok} tok · ${cost}`,
+    limitRowMetaIdle: '此視窗內尚無即時呼叫',
+    poolFooterCalibrated: ({ ago, delta }) =>
+      delta > 0 ? `${ago}校準 · 校準後新增 ${delta} 次即時呼叫` : `${ago}校準`,
+    poolFooterUncalibrated: '純本地即時估算 · 點擊「同步校準」對齊 Antigravity',
+    agoJustNow: '剛剛',
+    agoMins: ({ m }) => `${m} 分鐘前`,
+    agoHours: ({ h }) => `${h} 小時前`,
+    agoDays: ({ d }) => `${d} 天前`,
+    limitsModalTitle: '同步校準與用量限額設定',
+    tabCalibrate: '同步 Antigravity 快照',
+    tabCapacities: '本地容量門檻',
+    calibModalDesc:
+      '填入 Antigravity 原生 Usage 彈窗顯示的剩餘百分比與重置倒數。後續即時呼叫會自動扣減剩餘額度，倒數歸零時亦會自動重置為 100%。',
+    calibLeftPctLabel: '剩餘 %',
+    calibDaysLabel: '天',
+    calibHoursLabel: '小時',
+    calibMinsLabel: '分',
+    btnClearCalibration: '清除校準',
+    btnApplyCalibration: '套用校準',
+    limitsModalDesc: '設定各模型池在未校準或推算增量消耗時所使用的本地容量基準。',
+    limitsPrimaryMetricLabel: '主要限額計量單位',
+    limitField5hTokens: '5 小時 Token 容量',
+    limitFieldWeekTokens: '每週 Token 容量',
+    limitField5hRequests: '5 小時請求容量',
+    limitFieldWeekRequests: '每週請求容量',
+    limitField5hCost: '5 小時費用容量 (USD)',
+    limitFieldWeekCost: '每週費用容量 (USD)',
+    btnResetLimits: '重設預設值',
+    btnCancel: '取消',
+    btnSaveLimits: '儲存容量',
+    toastLimitsSaved: '已儲存各模型池本地容量門檻',
+    toastLimitsReset: '已重設為預設容量門檻',
+    toastCalibrationApplied: '已同步 Antigravity 限額快照',
+    toastCalibrationCleared: '已清除校準，回復本地即時估算',
+    toastLimitsMetricSwitched: ({ metric }) => `已切換限額追蹤指標為 ${metric}`,
+    toastInvalidLimit: '請為所有容量欄位輸入大於 0 的有效數值',
+    toastInvalidCalibration: '請至少輸入一組有效的剩餘百分比（0–100）',
   },
 };
 
@@ -362,6 +485,31 @@ function fmtTimestamp(ms) {
   const d = new Date(ms);
   const pad = (x) => String(x).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function fmtResetCountdown(ms) {
+  const safeMs = Math.max(0, Number(ms) || 0);
+  const totalMinutes = Math.ceil(safeMs / 60_000);
+  if (totalMinutes <= 0) return t('limitResettingNow');
+
+  const days = Math.floor(totalMinutes / (24 * 60));
+  const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+  const mins = totalMinutes % 60;
+
+  if (state.lang === 'zh-TW') {
+    if (days > 0) return hours > 0 ? `${days} 天 ${hours} 小時` : `${days} 天`;
+    if (hours > 0) return mins > 0 ? `${hours} 小時 ${mins} 分` : `${hours} 小時`;
+    return `${mins} 分鐘`;
+  }
+  if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  if (hours > 0) return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+  return `${mins}m`;
+}
+
+function fmtLimitValue(metric, value, compact = false) {
+  if (metric === 'cost') return `$${Number(value || 0).toFixed(2)}`;
+  if (metric === 'requests') return fmtNum(value);
+  return compact ? fmtCompact(value) : fmtNum(value);
 }
 
 function escapeHtml(str) {
@@ -488,6 +636,7 @@ function renderAll(payload) {
 
   renderHeaderMeta(payload.meta);
   renderModelChips(payload.availableModels || []);
+  renderQuotaLimits(payload.limits);
   renderSummaryCards(payload.summary, payload.meta);
   renderCharts(payload);
   renderBreakdownTable(payload.modelBreakdown || []);
@@ -543,6 +692,110 @@ function renderDelta(elId, pct, invertGood = false) {
   el.classList.remove('up', 'down');
   if (val > 0) el.classList.add(invertGood ? 'down' : 'up');
   else if (val < 0) el.classList.add(invertGood ? 'up' : 'down');
+}
+
+const RING_CIRCUMFERENCE = 2 * Math.PI * 10.5; // r=10.5 -> ~65.973
+
+function fmtRelativeAgo(tsMs) {
+  if (!tsMs) return t('agoJustNow');
+  const diffMin = Math.floor(Math.max(0, Date.now() - tsMs) / 60_000);
+  if (diffMin < 1) return t('agoJustNow');
+  if (diffMin < 60) return t('agoMins', { m: diffMin });
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return t('agoHours', { h: diffHr });
+  return t('agoDays', { d: Math.floor(diffHr / 24) });
+}
+
+function fmtLeftPctDisplay(leftPct) {
+  const n = Number(leftPct ?? 100);
+  const rounded = Math.abs(n - Math.round(n)) < 0.05 ? Math.round(n) : Number(n.toFixed(1));
+  return t('limitLeftFmt', { pct: rounded });
+}
+
+function renderPoolWindowRow(prefix, win) {
+  if (!win) return;
+  const status = win.status || 'ok';
+  const leftPct = Math.min(100, Math.max(0, Number(win.leftPct ?? 100)));
+
+  const leftEl = document.getElementById(`${prefix}Left`);
+  leftEl.textContent = fmtLeftPctDisplay(leftPct);
+  leftEl.className = `quota-left-text status-${status}`;
+
+  const ringEl = document.getElementById(`${prefix}Ring`);
+  const dashOffset = RING_CIRCUMFERENCE * (1 - leftPct / 100);
+  ringEl.setAttribute('stroke-dasharray', RING_CIRCUMFERENCE.toFixed(2));
+  ringEl.setAttribute('stroke-dashoffset', dashOffset.toFixed(2));
+  ringEl.setAttribute('class', `quota-ring-fg status-${status}`);
+
+  const resetEl = document.getElementById(`${prefix}Reset`);
+  if (win.resetsAtMs) {
+    resetEl.textContent = t('limitResetInFmt', { time: fmtResetCountdown(win.resetInMs) });
+    resetEl.title = t('limitResetAtTooltip', { ts: fmtTimestamp(win.resetsAtMs) });
+  } else {
+    resetEl.textContent = t('limitResetReady');
+    resetEl.removeAttribute('title');
+  }
+
+  const metaEl = document.getElementById(`${prefix}Meta`);
+  if (win.requests > 0) {
+    metaEl.textContent = t('limitRowMetaFmt', {
+      reqs: fmtNum(win.requests),
+      tok: fmtCompact(win.totalTokens),
+      cost: fmtCost(win.estimatedCostUsd),
+    });
+  } else {
+    metaEl.textContent = t('limitRowMetaIdle');
+  }
+}
+
+function renderPoolCard(poolKey, prefix, pool) {
+  if (!pool) return;
+  renderPoolWindowRow(`${prefix}Week`, pool.weekly);
+  renderPoolWindowRow(`${prefix}5h`, pool.fiveHour);
+
+  const isCalib = Boolean(pool.weekly?.calibrated || pool.fiveHour?.calibrated);
+  const tagEl = document.getElementById(`${prefix}PoolTag`);
+  tagEl.textContent = isCalib ? t('poolTagCalibrated') : t('poolTagLiveEst');
+  tagEl.classList.toggle('calibrated', isCalib);
+
+  const footerEl = document.getElementById(`${prefix}PoolFooter`);
+  const latestCalibAt = Math.max(pool.weekly?.calibratedAtMs || 0, pool.fiveHour?.calibratedAtMs || 0);
+  const deltaReqs = Math.max(pool.weekly?.deltaRequests || 0, pool.fiveHour?.deltaRequests || 0);
+
+  const leftNote = isCalib
+    ? t('poolFooterCalibrated', { ago: fmtRelativeAgo(latestCalibAt), delta: fmtNum(deltaReqs) })
+    : t('poolFooterUncalibrated');
+
+  const topModels = (pool.weekly?.topModels || []).slice(0, 2);
+  const pillsHtml = topModels
+    .map(
+      (m) => `
+      <span class="limit-model-pill" title="${escapeHtml(m.modelName)} · ${fmtNum(m.totalTokens)} tokens">
+        <span class="chip-dot" style="background:${escapeHtml(m.color)}"></span>
+        <span>${escapeHtml(m.modelName)}</span>
+      </span>
+    `
+    )
+    .join('');
+
+  footerEl.innerHTML = `<span>${escapeHtml(leftNote)}</span><span style="display:inline-flex;gap:5px;flex-wrap:wrap;">${pillsHtml}</span>`;
+}
+
+function renderQuotaLimits(limits) {
+  if (!limits?.pools) return;
+  const activeMetric = limits.metric || 'tokens';
+  document.querySelectorAll('#limitMetricSeg .seg-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.limitMetric === activeMetric);
+  });
+
+  const calibBadge = document.getElementById('limitsCalibBadge');
+  if (calibBadge) {
+    calibBadge.textContent = limits.anyCalibrated ? t('limitsModeCalibrated') : t('limitsModeEstimate');
+    calibBadge.className = limits.anyCalibrated ? 'badge badge-success' : 'badge badge-mock';
+  }
+
+  renderPoolCard('gemini', 'gemini', limits.pools.gemini);
+  renderPoolCard('claudeGpt', 'claudeGpt', limits.pools.claudeGpt);
 }
 
 function renderSummaryCards(summary, meta) {
@@ -1025,6 +1278,87 @@ async function handleExport(format) {
 }
 
 // ---------------- Modals & Event Wiring ----------------
+function switchLimitsModalTab(tabName) {
+  const isCalib = tabName !== 'capacities';
+  document.querySelectorAll('#limitsModalTabs .seg-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.modalTab === (isCalib ? 'calibrate' : 'capacities'));
+  });
+  document.getElementById('panelTabCalibrate').style.display = isCalib ? 'flex' : 'none';
+  document.getElementById('panelTabCapacities').style.display = isCalib ? 'none' : 'flex';
+}
+
+function splitMsToDHM(ms) {
+  const totalMin = Math.max(0, Math.round((Number(ms) || 0) / 60_000));
+  const days = Math.floor(totalMin / (24 * 60));
+  const hours = Math.floor((totalMin % (24 * 60)) / 60);
+  const mins = totalMin % 60;
+  return { days, hours, mins };
+}
+
+function openLimitsModal(defaultTab = 'calibrate') {
+  const limits = state.data?.limits;
+  const pools = limits?.pools;
+  const cfg = limits?.config || {
+    metric: 'tokens',
+    pools: {
+      gemini: {
+        fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+        weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+      },
+      claudeGpt: {
+        fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+        weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+      },
+    },
+  };
+
+  // Populate Calibration Tab from current live values
+  const gWk = pools?.gemini?.weekly;
+  const g5h = pools?.gemini?.fiveHour;
+  const cWk = pools?.claudeGpt?.weekly;
+  const c5h = pools?.claudeGpt?.fiveHour;
+
+  const gWkT = splitMsToDHM(gWk?.resetInMs);
+  const g5hT = splitMsToDHM(g5h?.resetInMs);
+  const cWkT = splitMsToDHM(cWk?.resetInMs);
+  const c5hT = splitMsToDHM(c5h?.resetInMs);
+
+  document.getElementById('calibGeminiWeekPct').value = gWk ? Math.round(gWk.leftPct) : 100;
+  document.getElementById('calibGeminiWeekDays').value = gWk?.resetsAtMs ? gWkT.days : 0;
+  document.getElementById('calibGeminiWeekHours').value = gWk?.resetsAtMs ? gWkT.hours : 0;
+
+  document.getElementById('calibGemini5hPct').value = g5h ? Math.round(g5h.leftPct) : 100;
+  document.getElementById('calibGemini5hHours').value = g5h?.resetsAtMs ? g5hT.hours : 0;
+  document.getElementById('calibGemini5hMins').value = g5h?.resetsAtMs ? g5hT.mins : 0;
+
+  document.getElementById('calibClaudeWeekPct').value = cWk ? Math.round(cWk.leftPct) : 100;
+  document.getElementById('calibClaudeWeekDays').value = cWk?.resetsAtMs ? cWkT.days : 0;
+  document.getElementById('calibClaudeWeekHours').value = cWk?.resetsAtMs ? cWkT.hours : 0;
+
+  document.getElementById('calibClaude5hPct').value = c5h ? Math.round(c5h.leftPct) : 100;
+  document.getElementById('calibClaude5hHours').value = c5h?.resetsAtMs ? c5hT.hours : 0;
+  document.getElementById('calibClaude5hMins').value = c5h?.resetsAtMs ? c5hT.mins : 0;
+
+  // Populate Capacities Tab
+  document.getElementById('selectLimitMetric').value = cfg.metric || 'tokens';
+  document.getElementById('inputGemini5hTokens').value = cfg.pools?.gemini?.fiveHour?.tokens ?? 1500000;
+  document.getElementById('inputGeminiWeekTokens').value = cfg.pools?.gemini?.weekly?.tokens ?? 12000000;
+  document.getElementById('inputGemini5hRequests').value = cfg.pools?.gemini?.fiveHour?.requests ?? 120;
+  document.getElementById('inputGeminiWeekRequests').value = cfg.pools?.gemini?.weekly?.requests ?? 900;
+  document.getElementById('inputGemini5hCost').value = cfg.pools?.gemini?.fiveHour?.costUsd ?? 15;
+  document.getElementById('inputGeminiWeekCost').value = cfg.pools?.gemini?.weekly?.costUsd ?? 100;
+
+  document.getElementById('inputClaude5hTokens').value = cfg.pools?.claudeGpt?.fiveHour?.tokens ?? 800000;
+  document.getElementById('inputClaudeWeekTokens').value = cfg.pools?.claudeGpt?.weekly?.tokens ?? 6000000;
+  document.getElementById('inputClaude5hRequests').value = cfg.pools?.claudeGpt?.fiveHour?.requests ?? 60;
+  document.getElementById('inputClaudeWeekRequests').value = cfg.pools?.claudeGpt?.weekly?.requests ?? 450;
+  document.getElementById('inputClaude5hCost').value = cfg.pools?.claudeGpt?.fiveHour?.costUsd ?? 15;
+  document.getElementById('inputClaudeWeekCost').value = cfg.pools?.claudeGpt?.weekly?.costUsd ?? 100;
+
+  switchLimitsModalTab(defaultTab);
+  document.getElementById('limitsModal').classList.add('open');
+}
+
 async function openManageModal() {
   document.getElementById('manageModal').classList.add('open');
   try {
@@ -1211,6 +1545,143 @@ function bindEvents() {
   document.getElementById('btnExportCsv').addEventListener('click', () => handleExport('csv'));
   document.getElementById('btnExportJson').addEventListener('click', () => handleExport('json'));
 
+  // Quota Limits Metric Switcher, Calibration & Capacities Modal
+  document.getElementById('limitMetricSeg').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-limit-metric]');
+    if (!btn) return;
+    const nextMetric = btn.dataset.limitMetric;
+    if (!nextMetric || nextMetric === state.data?.limits?.metric) return;
+    try {
+      await callAppTool('set_usage_limits', { metric: nextMetric });
+      const metricLabelMap = {
+        tokens: t('limitMetricTokens'),
+        requests: t('limitMetricRequests'),
+        cost: t('limitMetricCostUsd'),
+      };
+      showToast(t('toastLimitsMetricSwitched', { metric: metricLabelMap[nextMetric] || nextMetric }));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnCalibrateLimits').addEventListener('click', () => openLimitsModal('calibrate'));
+  document.getElementById('btnConfigureLimits').addEventListener('click', () => openLimitsModal('capacities'));
+
+  document.getElementById('limitsModalTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-modal-tab]');
+    if (btn) switchLimitsModalTab(btn.dataset.modalTab);
+  });
+
+  const closeLimitsModal = () => document.getElementById('limitsModal').classList.remove('open');
+  document.getElementById('btnCloseLimitsModal').addEventListener('click', closeLimitsModal);
+  document.getElementById('btnCancelLimits').addEventListener('click', closeLimitsModal);
+  document.getElementById('btnCancelCalibration').addEventListener('click', closeLimitsModal);
+
+  const readOptNum = (id) => {
+    const raw = document.getElementById(id).value;
+    if (raw === '' || raw === null || raw === undefined) return undefined;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : undefined;
+  };
+
+  document.getElementById('btnApplyCalibration').addEventListener('click', async () => {
+    const payload = {
+      geminiWeeklyLeftPct: readOptNum('calibGeminiWeekPct'),
+      geminiWeeklyResetDays: readOptNum('calibGeminiWeekDays') ?? 0,
+      geminiWeeklyResetHours: readOptNum('calibGeminiWeekHours') ?? 0,
+      gemini5hLeftPct: readOptNum('calibGemini5hPct'),
+      gemini5hResetHours: readOptNum('calibGemini5hHours') ?? 0,
+      gemini5hResetMinutes: readOptNum('calibGemini5hMins') ?? 0,
+      claudeGptWeeklyLeftPct: readOptNum('calibClaudeWeekPct'),
+      claudeGptWeeklyResetDays: readOptNum('calibClaudeWeekDays') ?? 0,
+      claudeGptWeeklyResetHours: readOptNum('calibClaudeWeekHours') ?? 0,
+      claudeGpt5hLeftPct: readOptNum('calibClaude5hPct'),
+      claudeGpt5hResetHours: readOptNum('calibClaude5hHours') ?? 0,
+      claudeGpt5hResetMinutes: readOptNum('calibClaude5hMins') ?? 0,
+    };
+
+    const pctFields = [
+      payload.geminiWeeklyLeftPct,
+      payload.gemini5hLeftPct,
+      payload.claudeGptWeeklyLeftPct,
+      payload.claudeGpt5hLeftPct,
+    ];
+    const hasAnyValid = pctFields.some((v) => v !== undefined && v >= 0 && v <= 100);
+    const hasInvalid = pctFields.some((v) => v !== undefined && (v < 0 || v > 100));
+    if (!hasAnyValid || hasInvalid) {
+      showToast(t('toastInvalidCalibration'));
+      return;
+    }
+
+    try {
+      await callAppTool('calibrate_usage_limits', payload);
+      closeLimitsModal();
+      showToast(t('toastCalibrationApplied'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnClearCalibration').addEventListener('click', async () => {
+    try {
+      await callAppTool('calibrate_usage_limits', { clearCalibration: true });
+      closeLimitsModal();
+      showToast(t('toastCalibrationCleared'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnSaveLimits').addEventListener('click', async () => {
+    const metric = document.getElementById('selectLimitMetric').value;
+    const args = {
+      metric,
+      geminiFiveHourTokens: Number(document.getElementById('inputGemini5hTokens').value),
+      geminiWeeklyTokens: Number(document.getElementById('inputGeminiWeekTokens').value),
+      geminiFiveHourRequests: Number(document.getElementById('inputGemini5hRequests').value),
+      geminiWeeklyRequests: Number(document.getElementById('inputGeminiWeekRequests').value),
+      geminiFiveHourCostUsd: Number(document.getElementById('inputGemini5hCost').value),
+      geminiWeeklyCostUsd: Number(document.getElementById('inputGeminiWeekCost').value),
+      claudeGptFiveHourTokens: Number(document.getElementById('inputClaude5hTokens').value),
+      claudeGptWeeklyTokens: Number(document.getElementById('inputClaudeWeekTokens').value),
+      claudeGptFiveHourRequests: Number(document.getElementById('inputClaude5hRequests').value),
+      claudeGptWeeklyRequests: Number(document.getElementById('inputClaudeWeekRequests').value),
+      claudeGptFiveHourCostUsd: Number(document.getElementById('inputClaude5hCost').value),
+      claudeGptWeeklyCostUsd: Number(document.getElementById('inputClaudeWeekCost').value),
+    };
+
+    const nums = Object.entries(args)
+      .filter(([k]) => k !== 'metric')
+      .map(([, v]) => v);
+    if (!nums.every((n) => Number.isFinite(n) && n > 0)) {
+      showToast(t('toastInvalidLimit'));
+      return;
+    }
+
+    try {
+      await callAppTool('set_usage_limits', args);
+      closeLimitsModal();
+      showToast(t('toastLimitsSaved'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnResetLimits').addEventListener('click', async () => {
+    try {
+      await callAppTool('set_usage_limits', { resetDefaults: true });
+      closeLimitsModal();
+      showToast(t('toastLimitsReset'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
   // Modals
   document.getElementById('btnManageData').addEventListener('click', openManageModal);
   document.getElementById('btnCloseModal').addEventListener('click', () => {
@@ -1257,6 +1728,104 @@ function bindEvents() {
 
 // ---------------- Standalone Browser Preview Fallback ----------------
 let standaloneEvents = null;
+let standaloneLimitConfig = {
+  metric: 'tokens',
+  pools: {
+    gemini: {
+      fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+      weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+    },
+    claudeGpt: {
+      fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+      weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+    },
+  },
+};
+let standaloneCalibration = {
+  gemini: { weekly: null, fiveHour: null },
+  claudeGpt: { weekly: null, fiveHour: null },
+};
+
+function computeStandaloneLimits(events, args, now) {
+  const MS_5H = 5 * 3600_000;
+  const MS_WEEK = 7 * 86400_000;
+  // Live-only just like the real server
+  const liveWeek = events.filter((e) => e.source !== 'mock' && e.timestamp >= now - MS_WEEK && e.timestamp <= now);
+
+  const classify = (e) => (/google|gemini/i.test(`${e.provider} ${e.modelId}`) ? 'gemini' : 'claudeGpt');
+
+  const buildWin = (list, windowMs, capCfg, calib) => {
+    const metric = standaloneLimitConfig.metric;
+    const totalTokens = list.reduce((s, e) => s + e.totalTokens, 0);
+    const requests = list.length;
+    const cost = Number(list.reduce((s, e) => s + e.estimatedCostUsd, 0).toFixed(4));
+    const used = metric === 'requests' ? requests : metric === 'cost' ? cost : totalTokens;
+    const limit = metric === 'requests' ? capCfg.requests : metric === 'cost' ? capCfg.costUsd : capCfg.tokens;
+    let leftPct = limit > 0 ? Number(Math.max(0, 100 - (used / limit) * 100).toFixed(1)) : 100;
+    let resetsAtMs = list.length ? Math.min(...list.map((e) => e.timestamp)) + windowMs : null;
+    let calibrated = false;
+    let calibratedAtMs = null;
+
+    if (calib && Number.isFinite(calib.leftPct)) {
+      calibrated = true;
+      calibratedAtMs = calib.calibratedAtMs;
+      leftPct = calib.leftPct;
+      resetsAtMs = calib.resetsAtMs || resetsAtMs;
+    }
+
+    const status = leftPct <= 0 ? 'exceeded' : leftPct <= 10 ? 'critical' : leftPct <= 30 ? 'warning' : 'ok';
+    return {
+      windowMs,
+      metric,
+      calibrated,
+      calibratedAtMs,
+      deltaRequests: 0,
+      leftPct,
+      usedPct: Number((100 - leftPct).toFixed(1)),
+      status,
+      requests,
+      totalTokens,
+      estimatedCostUsd: cost,
+      resetsAtMs,
+      resetInMs: resetsAtMs ? Math.max(0, resetsAtMs - now) : 0,
+      topModels: [],
+    };
+  };
+
+  const gWeek = liveWeek.filter((e) => classify(e) === 'gemini');
+  const g5h = gWeek.filter((e) => e.timestamp >= now - MS_5H);
+  const cWeek = liveWeek.filter((e) => classify(e) === 'claudeGpt');
+  const c5h = cWeek.filter((e) => e.timestamp >= now - MS_5H);
+
+  const pools = {
+    gemini: {
+      id: 'gemini',
+      name: 'Gemini Models',
+      weekly: buildWin(gWeek, MS_WEEK, standaloneLimitConfig.pools.gemini.weekly, standaloneCalibration.gemini.weekly),
+      fiveHour: buildWin(g5h, MS_5H, standaloneLimitConfig.pools.gemini.fiveHour, standaloneCalibration.gemini.fiveHour),
+    },
+    claudeGpt: {
+      id: 'claudeGpt',
+      name: 'Claude and GPT models',
+      weekly: buildWin(cWeek, MS_WEEK, standaloneLimitConfig.pools.claudeGpt.weekly, standaloneCalibration.claudeGpt.weekly),
+      fiveHour: buildWin(c5h, MS_5H, standaloneLimitConfig.pools.claudeGpt.fiveHour, standaloneCalibration.claudeGpt.fiveHour),
+    },
+  };
+
+  return {
+    metric: standaloneLimitConfig.metric,
+    source: 'live',
+    anyCalibrated: Boolean(
+      pools.gemini.weekly.calibrated ||
+        pools.gemini.fiveHour.calibrated ||
+        pools.claudeGpt.weekly.calibrated ||
+        pools.claudeGpt.fiveHour.calibrated
+    ),
+    config: standaloneLimitConfig,
+    calibration: standaloneCalibration,
+    pools,
+  };
+}
 
 function ensureStandaloneEvents() {
   if (standaloneEvents) return standaloneEvents;
@@ -1309,6 +1878,81 @@ function runStandaloneTool(name, args) {
   const events = ensureStandaloneEvents();
   if (name === 'app_set_language') {
     return { ok: true, language: args.language };
+  }
+  if (name === 'set_usage_limits') {
+    if (args.resetDefaults) {
+      standaloneLimitConfig = {
+        metric: 'tokens',
+        pools: {
+          gemini: {
+            fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+            weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+          },
+          claudeGpt: {
+            fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+            weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+          },
+        },
+      };
+    } else {
+      if (args.metric) standaloneLimitConfig.metric = args.metric;
+      if (args.geminiFiveHourTokens) standaloneLimitConfig.pools.gemini.fiveHour.tokens = Number(args.geminiFiveHourTokens);
+      if (args.geminiWeeklyTokens) standaloneLimitConfig.pools.gemini.weekly.tokens = Number(args.geminiWeeklyTokens);
+      if (args.geminiFiveHourRequests) standaloneLimitConfig.pools.gemini.fiveHour.requests = Number(args.geminiFiveHourRequests);
+      if (args.geminiWeeklyRequests) standaloneLimitConfig.pools.gemini.weekly.requests = Number(args.geminiWeeklyRequests);
+      if (args.geminiFiveHourCostUsd) standaloneLimitConfig.pools.gemini.fiveHour.costUsd = Number(args.geminiFiveHourCostUsd);
+      if (args.geminiWeeklyCostUsd) standaloneLimitConfig.pools.gemini.weekly.costUsd = Number(args.geminiWeeklyCostUsd);
+      if (args.claudeGptFiveHourTokens) standaloneLimitConfig.pools.claudeGpt.fiveHour.tokens = Number(args.claudeGptFiveHourTokens);
+      if (args.claudeGptWeeklyTokens) standaloneLimitConfig.pools.claudeGpt.weekly.tokens = Number(args.claudeGptWeeklyTokens);
+      if (args.claudeGptFiveHourRequests) standaloneLimitConfig.pools.claudeGpt.fiveHour.requests = Number(args.claudeGptFiveHourRequests);
+      if (args.claudeGptWeeklyRequests) standaloneLimitConfig.pools.claudeGpt.weekly.requests = Number(args.claudeGptWeeklyRequests);
+      if (args.claudeGptFiveHourCostUsd) standaloneLimitConfig.pools.claudeGpt.fiveHour.costUsd = Number(args.claudeGptFiveHourCostUsd);
+      if (args.claudeGptWeeklyCostUsd) standaloneLimitConfig.pools.claudeGpt.weekly.costUsd = Number(args.claudeGptWeeklyCostUsd);
+    }
+    return { ok: true, config: standaloneLimitConfig, limits: computeStandaloneLimits(events, {}, Date.now()) };
+  }
+  if (name === 'calibrate_usage_limits') {
+    const now = Date.now();
+    if (args.clearCalibration) {
+      standaloneCalibration = {
+        gemini: { weekly: null, fiveHour: null },
+        claudeGpt: { weekly: null, fiveHour: null },
+      };
+    } else {
+      const mkReset = (d = 0, h = 0, m = 0) => {
+        const ms = (d * 24 * 60 + h * 60 + m) * 60_000;
+        return ms > 0 ? now + ms : null;
+      };
+      if (args.geminiWeeklyLeftPct !== undefined) {
+        standaloneCalibration.gemini.weekly = {
+          leftPct: Number(args.geminiWeeklyLeftPct),
+          resetsAtMs: mkReset(args.geminiWeeklyResetDays, args.geminiWeeklyResetHours, args.geminiWeeklyResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.gemini5hLeftPct !== undefined) {
+        standaloneCalibration.gemini.fiveHour = {
+          leftPct: Number(args.gemini5hLeftPct),
+          resetsAtMs: mkReset(0, args.gemini5hResetHours, args.gemini5hResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.claudeGptWeeklyLeftPct !== undefined) {
+        standaloneCalibration.claudeGpt.weekly = {
+          leftPct: Number(args.claudeGptWeeklyLeftPct),
+          resetsAtMs: mkReset(args.claudeGptWeeklyResetDays, args.claudeGptWeeklyResetHours, args.claudeGptWeeklyResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.claudeGpt5hLeftPct !== undefined) {
+        standaloneCalibration.claudeGpt.fiveHour = {
+          leftPct: Number(args.claudeGpt5hLeftPct),
+          resetsAtMs: mkReset(0, args.claudeGpt5hResetHours, args.claudeGpt5hResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+    }
+    return { ok: true, calibration: standaloneCalibration, limits: computeStandaloneLimits(events, {}, now) };
   }
   if (name === 'app_get_pricing_catalog') {
     return {
@@ -1402,6 +2046,7 @@ function runStandaloneTool(name, args) {
       activeModelsCount: breakdown.length,
       deltas: { totalRequestsPct: 12.4, totalTokensPct: 8.6, estimatedCostPct: 5.2, avgLatencyPct: -4.1 },
     },
+    limits: computeStandaloneLimits(events, args, now),
     availableModels: breakdown,
     modelBreakdown: breakdown,
     trend: {

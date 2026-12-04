@@ -1,8 +1,8 @@
 {
   "name": "model-usage-dashboard",
   "displayName": "Model Usage Dashboard",
-  "version": "1.1.0",
-  "description": "Real-time AI model usage monitoring dashboard for Antigravity: track requests, input/output tokens, latency, and estimated cost with interactive charts, lifecycle logger middleware, CSV/JSON export, and English / Traditional Chinese switching.",
+  "version": "1.2.0",
+  "description": "Real-time AI model usage monitoring dashboard for Antigravity: track 5-hour & weekly quota limits, requests, input/output tokens, latency, and estimated cost with interactive charts, lifecycle logger middleware, CSV/JSON export, and English / Traditional Chinese switching.",
   "logo": "assets/logo.svg",
   "author": "Antigravity Plugin Developer",
   "suggestedPrompts": [

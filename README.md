@@ -1,6 +1,6 @@
 # Antigravity Model Usage Dashboard Plugin（模型用量監控儀表板）
 
-An Antigravity **MCP App (SEP-1865)** plugin for real-time monitoring and analytics of AI model usage — featuring **English as the default UI language with a one-click switcher to Traditional Chinese (`EN | 繁中`)**, automatic Light/Dark theme synchronization, SQLite persistence, Lifecycle Hook usage middleware, and CSV/JSON export.
+An Antigravity **MCP App (SEP-1865)** plugin for real-time monitoring and analytics of AI model usage — featuring **5-Hour & Weekly rolling quota limits (configurable by Tokens, Requests, or USD Cost)**, **English as the default UI language with a one-click switcher to Traditional Chinese (`EN | 繁中`)**, automatic Light/Dark theme synchronization, SQLite persistence, Lifecycle Hook usage middleware, and CSV/JSON export.
 
 本插件遵循 **Antigravity 標準插件架構** 與 **MCP Apps（SEP-1865）** 規格，預設介面為 **英文（English）**，點擊頂部工具列的 **`EN | 繁中`** 切換鍵即可即時切換至繁體中文（偏好會自動儲存於本地 SQLite）。
 
@@ -22,6 +22,7 @@ An Antigravity **MCP App (SEP-1865)** plugin for real-time monitoring and analyt
 │   │   ├── storage.mjs              # Node 24 內建 node:sqlite（WAL 模式）本地持久化儲存層
 │   │   ├── middleware.mjs           # UsageLoggerMiddleware 資料攔截器／紀錄器中介層介面
 │   │   ├── mock-data.mjs            # 30 天跨多模型逼真模擬數據產生器
+│   │   ├── limits.mjs               # 5 小時限額與每週限額（7 天滾動視窗）計算與設定持久化
 │   │   └── analytics.mjs            # 時間範圍聚合、模型分佈、每小時／每日趨勢、搜尋排序與 CSV/JSON 序列化
 │   ├── hooks/
 │   │   └── usage-hook.mjs           # 由 hooks.json 觸發之輕量級用量攔截腳本

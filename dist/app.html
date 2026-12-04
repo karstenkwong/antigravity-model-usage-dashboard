@@ -341,6 +341,288 @@ body {
   opacity: 0.8;
 }
 
+/* Usage Quota Limits (Antigravity Two-Pool Rings) */
+.limits-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.limits-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.limits-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.limits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pool-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.pool-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pool-accent-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pool-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pool-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pool-mode-pill.calibrated {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.quota-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quota-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+}
+
+.quota-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quota-row-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.quota-row-reset {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.quota-row-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.quota-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.quota-left-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.quota-left-text.status-warning {
+  color: var(--warning);
+}
+
+.quota-left-text.status-critical,
+.quota-left-text.status-exceeded {
+  color: var(--danger);
+}
+
+.quota-ring {
+  width: 26px;
+  height: 26px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.quota-ring-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 3;
+}
+
+.quota-ring-fg {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease, stroke 0.2s ease;
+}
+
+.quota-ring-fg.status-ok {
+  stroke: #4ade80;
+}
+
+:root:not([data-theme="dark"]) .quota-ring-fg.status-ok {
+  stroke: #22c55e;
+}
+
+.quota-ring-fg.status-warning {
+  stroke: var(--warning);
+}
+
+.quota-ring-fg.status-critical,
+.quota-ring-fg.status-exceeded {
+  stroke: var(--danger);
+}
+
+.pool-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding-top: 2px;
+}
+
+.pool-card-footer:empty {
+  display: none;
+}
+
+.limit-model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  font-family: var(--font-mono);
+}
+
+/* Limits Modal Form */
+.limit-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.limit-form-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.limit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.limit-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.limit-form-group-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calib-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-primary);
+}
+
+.calib-sublabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calib-inline-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.limit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.limit-field .input {
+  width: 100%;
+  font-family: var(--font-mono);
+}
+
 /* Summary Cards Grid */
 .summary-grid {
   display: grid;
@@ -826,6 +1108,13 @@ th.sort-active .sort-arrow {
   }
 }
 
+@media (max-width: 820px) {
+  .limits-grid,
+  .limit-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .dashboard-shell {
     padding: 12px 12px 24px;
@@ -912,6 +1201,122 @@ th.sort-active .sort-arrow {
     <!-- Dynamically Detected Models Filter -->
     <section class="model-chips-row" id="modelChipsContainer" aria-label="Model Filter">
       <span class="chips-label" data-i18n="modelsLabel">Models:</span>
+    </section>
+
+    <!-- 0. Usage Quota Limits (Antigravity Two-Pool: Gemini Models / Claude & GPT Models) -->
+    <section class="limits-section" aria-label="Usage Limits">
+      <div class="limits-section-header">
+        <div class="limits-title-wrap">
+          <h2 class="panel-title" data-i18n="limitsSectionTitle">Usage</h2>
+          <span id="limitsScopeBadge" class="badge badge-live" data-i18n="limitsScopeLiveOnly">Live Only</span>
+          <span id="limitsCalibBadge" class="badge badge-mock" data-i18n="limitsModeEstimate">Live Estimate</span>
+        </div>
+        <div class="panel-controls">
+          <div class="segmented" id="limitMetricSeg" role="group" aria-label="Limit Metric">
+            <button class="seg-btn active" data-limit-metric="tokens" data-i18n="limitMetricTokens">Tokens</button>
+            <button class="seg-btn" data-limit-metric="requests" data-i18n="limitMetricRequests">Requests</button>
+            <button class="seg-btn" data-limit-metric="cost" data-i18n="limitMetricCost">Cost</button>
+          </div>
+          <button id="btnCalibrateLimits" class="btn btn-primary btn-sm" data-i18n="btnCalibrateLimits" data-i18n-title="btnCalibrateLimitsTitle" title="Sync remaining % and reset timers from Antigravity's Usage popover">Calibrate</button>
+          <button id="btnConfigureLimits" class="btn btn-sm" data-i18n="btnConfigureLimits" data-i18n-title="btnConfigureLimitsTitle" title="Configure local fallback capacities per model pool">Capacities</button>
+        </div>
+      </div>
+
+      <div class="limits-grid">
+        <!-- Pool 1: Gemini Models -->
+        <article class="card pool-card" id="poolCardGemini">
+          <div class="pool-card-header">
+            <div class="pool-title-group">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span class="pool-card-title" data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+            <span id="geminiPoolTag" class="pool-mode-pill" data-i18n="poolTagLiveEst">Live Est.</span>
+          </div>
+
+          <div class="quota-rows">
+            <!-- Gemini Weekly -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limitWeekRowLabel">Weekly limit</div>
+                <div id="geminiWeekReset" class="quota-row-reset">--</div>
+                <div id="geminiWeekMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="geminiWeekLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="geminiWeekRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Gemini 5h -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limit5hRowLabel">5h limit</div>
+                <div id="gemini5hReset" class="quota-row-reset">--</div>
+                <div id="gemini5hMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="gemini5hLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="gemini5hRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="geminiPoolFooter" class="pool-card-footer"></div>
+        </article>
+
+        <!-- Pool 2: Claude and GPT models -->
+        <article class="card pool-card" id="poolCardClaudeGpt">
+          <div class="pool-card-header">
+            <div class="pool-title-group">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span class="pool-card-title" data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+            <span id="claudeGptPoolTag" class="pool-mode-pill" data-i18n="poolTagLiveEst">Live Est.</span>
+          </div>
+
+          <div class="quota-rows">
+            <!-- Claude & GPT Weekly -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limitWeekRowLabel">Weekly limit</div>
+                <div id="claudeGptWeekReset" class="quota-row-reset">--</div>
+                <div id="claudeGptWeekMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="claudeGptWeekLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="claudeGptWeekRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Claude & GPT 5h -->
+            <div class="quota-row">
+              <div class="quota-row-left">
+                <div class="quota-row-label" data-i18n="limit5hRowLabel">5h limit</div>
+                <div id="claudeGpt5hReset" class="quota-row-reset">--</div>
+                <div id="claudeGpt5hMeta" class="quota-row-meta">--</div>
+              </div>
+              <div class="quota-row-right">
+                <span id="claudeGpt5hLeft" class="quota-left-text">100% left</span>
+                <svg class="quota-ring" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="quota-ring-bg" cx="14" cy="14" r="10.5"></circle>
+                  <circle id="claudeGpt5hRing" class="quota-ring-fg status-ok" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="claudeGptPoolFooter" class="pool-card-footer"></div>
+        </article>
+      </div>
     </section>
 
     <!-- 1. Summary Cards -->
@@ -1118,6 +1523,212 @@ th.sort-active .sort-arrow {
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Calibrate & Configure Quota Limits Modal -->
+  <div id="limitsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="limitsModalTitle">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="limitsModalTitle" data-i18n="limitsModalTitle">Calibrate &amp; Configure Usage Limits</h3>
+        <button id="btnCloseLimitsModal" class="btn btn-sm" data-i18n="btnClose">Close</button>
+      </div>
+
+      <div class="segmented" id="limitsModalTabs" style="margin-bottom:14px;">
+        <button class="seg-btn active" data-modal-tab="calibrate" data-i18n="tabCalibrate">Sync from Antigravity</button>
+        <button class="seg-btn" data-modal-tab="capacities" data-i18n="tabCapacities">Local Capacities</button>
+      </div>
+
+      <!-- Tab 1: Calibrate Snapshot -->
+      <div id="panelTabCalibrate" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--text-secondary);" data-i18n="calibModalDesc">
+          Enter the remaining % and reset timers shown in Antigravity's native Usage popover. New live requests automatically decrement your calibrated quota, and expired timers automatically reset to 100%.
+        </div>
+
+        <div class="limit-form-grid">
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limitWeekRowLabel">Weekly limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibGeminiWeekPct" class="input" min="0" max="100" step="1" placeholder="72" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibDaysLabel">Days</span>
+                  <input type="number" id="calibGeminiWeekDays" class="input" min="0" max="7" step="1" placeholder="5" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibGeminiWeekHours" class="input" min="0" max="23" step="1" placeholder="18" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limit5hRowLabel">5h limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibGemini5hPct" class="input" min="0" max="100" step="1" placeholder="80" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibGemini5hHours" class="input" min="0" max="5" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibMinsLabel">Mins</span>
+                  <input type="number" id="calibGemini5hMins" class="input" min="0" max="59" step="1" placeholder="51" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limitWeekRowLabel">Weekly limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibClaudeWeekPct" class="input" min="0" max="100" step="1" placeholder="100" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibDaysLabel">Days</span>
+                  <input type="number" id="calibClaudeWeekDays" class="input" min="0" max="7" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibClaudeWeekHours" class="input" min="0" max="23" step="1" placeholder="0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calib-subblock">
+              <div class="calib-sublabel" data-i18n="limit5hRowLabel">5h limit</div>
+              <div class="calib-inline-inputs">
+                <label class="limit-field">
+                  <span data-i18n="calibLeftPctLabel">% left</span>
+                  <input type="number" id="calibClaude5hPct" class="input" min="0" max="100" step="1" placeholder="100" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibHoursLabel">Hours</span>
+                  <input type="number" id="calibClaude5hHours" class="input" min="0" max="5" step="1" placeholder="0" />
+                </label>
+                <label class="limit-field">
+                  <span data-i18n="calibMinsLabel">Mins</span>
+                  <input type="number" id="calibClaude5hMins" class="input" min="0" max="59" step="1" placeholder="0" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button id="btnClearCalibration" class="btn btn-sm" data-i18n="btnClearCalibration">Clear Calibration</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCancelCalibration" class="btn btn-sm" data-i18n="btnCancel">Cancel</button>
+            <button id="btnApplyCalibration" class="btn btn-primary btn-sm" data-i18n="btnApplyCalibration">Apply Calibration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Local Capacities -->
+      <div id="panelTabCapacities" style="display:none;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;color:var(--text-secondary);" data-i18n="limitsModalDesc">
+          Configure local fallback pool capacities used to estimate remaining % when uncalibrated or when computing post-calibration live burn.
+        </div>
+
+        <div class="limit-form-row">
+          <label for="selectLimitMetric" class="limit-form-label" data-i18n="limitsPrimaryMetricLabel">Primary Limit Metric</label>
+          <select id="selectLimitMetric" class="select">
+            <option value="tokens" data-i18n="limitMetricTokens">Tokens</option>
+            <option value="requests" data-i18n="limitMetricRequests">Requests</option>
+            <option value="cost" data-i18n="limitMetricCostUsd">Cost (USD)</option>
+          </select>
+        </div>
+
+        <div class="limit-form-grid">
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#4285F4"></span>
+              <span data-i18n="poolGeminiTitle">Gemini Models</span>
+            </div>
+            <label class="limit-field">
+              <span data-i18n="limitField5hTokens">5h Token Capacity</span>
+              <input type="number" id="inputGemini5hTokens" class="input" min="1" step="50000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekTokens">Weekly Token Capacity</span>
+              <input type="number" id="inputGeminiWeekTokens" class="input" min="1" step="250000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hRequests">5h Request Capacity</span>
+              <input type="number" id="inputGemini5hRequests" class="input" min="1" step="10" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekRequests">Weekly Request Capacity</span>
+              <input type="number" id="inputGeminiWeekRequests" class="input" min="1" step="50" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hCost">5h Cost Capacity (USD)</span>
+              <input type="number" id="inputGemini5hCost" class="input" min="0.01" step="1" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekCost">Weekly Cost Capacity (USD)</span>
+              <input type="number" id="inputGeminiWeekCost" class="input" min="0.01" step="5" />
+            </label>
+          </div>
+
+          <div class="limit-form-group">
+            <div class="limit-form-group-title">
+              <span class="pool-accent-dot" style="background:#D97757"></span>
+              <span data-i18n="poolClaudeGptTitle">Claude and GPT models</span>
+            </div>
+            <label class="limit-field">
+              <span data-i18n="limitField5hTokens">5h Token Capacity</span>
+              <input type="number" id="inputClaude5hTokens" class="input" min="1" step="50000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekTokens">Weekly Token Capacity</span>
+              <input type="number" id="inputClaudeWeekTokens" class="input" min="1" step="250000" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hRequests">5h Request Capacity</span>
+              <input type="number" id="inputClaude5hRequests" class="input" min="1" step="10" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekRequests">Weekly Request Capacity</span>
+              <input type="number" id="inputClaudeWeekRequests" class="input" min="1" step="50" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitField5hCost">5h Cost Capacity (USD)</span>
+              <input type="number" id="inputClaude5hCost" class="input" min="0.01" step="1" />
+            </label>
+            <label class="limit-field">
+              <span data-i18n="limitFieldWeekCost">Weekly Cost Capacity (USD)</span>
+              <input type="number" id="inputClaudeWeekCost" class="input" min="0.01" step="5" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button id="btnResetLimits" class="btn btn-sm" data-i18n="btnResetLimits">Reset Defaults</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCancelLimits" class="btn btn-sm" data-i18n="btnCancel">Cancel</button>
+            <button id="btnSaveLimits" class="btn btn-primary btn-sm" data-i18n="btnSaveLimits">Save Capacities</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Data Management & Pricing Modal -->
@@ -1507,6 +2118,68 @@ const I18N = {
     toastActionErr: ({ msg }) => `Action failed: ${msg}`,
     toastFallbackPreview: 'MCP host unavailable, switched to standalone preview mode',
     toastLangSwitched: 'Switched language to English',
+    limitsSectionTitle: 'Usage',
+    limitsScopeLiveOnly: 'Live Only',
+    limitsModeCalibrated: 'Calibrated',
+    limitsModeEstimate: 'Live Estimate',
+    limitMetricTokens: 'Tokens',
+    limitMetricRequests: 'Requests',
+    limitMetricCost: 'Cost',
+    limitMetricCostUsd: 'Cost (USD)',
+    btnCalibrateLimits: 'Calibrate',
+    btnCalibrateLimitsTitle: "Sync remaining % and reset timers from Antigravity's Usage popover",
+    btnConfigureLimits: 'Capacities',
+    btnConfigureLimitsTitle: 'Configure local fallback capacities per model pool',
+    poolGeminiTitle: 'Gemini Models',
+    poolClaudeGptTitle: 'Claude and GPT models',
+    poolTagCalibrated: 'Calibrated',
+    poolTagLiveEst: 'Live Est.',
+    limitWeekRowLabel: 'Weekly limit',
+    limit5hRowLabel: '5h limit',
+    limitLeftFmt: ({ pct }) => `${pct}% left`,
+    limitResetInFmt: ({ time }) => `Resets in ${time}`,
+    limitResetReady: 'Full quota available',
+    limitResetAtTooltip: ({ ts }) => `Resets at ${ts}`,
+    limitResettingNow: 'Resetting now',
+    limitRowMetaFmt: ({ reqs, tok, cost }) => `${reqs} reqs · ${tok} tok · ${cost}`,
+    limitRowMetaIdle: 'No live usage in window',
+    poolFooterCalibrated: ({ ago, delta }) =>
+      delta > 0 ? `Synced ${ago} · +${delta} live reqs since sync` : `Synced ${ago}`,
+    poolFooterUncalibrated: 'Live-only local estimate · Click Calibrate to match Antigravity',
+    agoJustNow: 'just now',
+    agoMins: ({ m }) => `${m}m ago`,
+    agoHours: ({ h }) => `${h}h ago`,
+    agoDays: ({ d }) => `${d}d ago`,
+    limitsModalTitle: 'Calibrate & Configure Usage Limits',
+    tabCalibrate: 'Sync from Antigravity',
+    tabCapacities: 'Local Capacities',
+    calibModalDesc:
+      "Enter the remaining % and reset timers shown in Antigravity's native Usage popover. New live requests automatically decrement your calibrated quota, and expired timers automatically reset to 100%.",
+    calibLeftPctLabel: '% left',
+    calibDaysLabel: 'Days',
+    calibHoursLabel: 'Hours',
+    calibMinsLabel: 'Mins',
+    btnClearCalibration: 'Clear Calibration',
+    btnApplyCalibration: 'Apply Calibration',
+    limitsModalDesc:
+      'Configure local fallback pool capacities used to estimate remaining % when uncalibrated or when computing post-calibration live burn.',
+    limitsPrimaryMetricLabel: 'Primary Limit Metric',
+    limitField5hTokens: '5h Token Capacity',
+    limitFieldWeekTokens: 'Weekly Token Capacity',
+    limitField5hRequests: '5h Request Capacity',
+    limitFieldWeekRequests: 'Weekly Request Capacity',
+    limitField5hCost: '5h Cost Capacity (USD)',
+    limitFieldWeekCost: 'Weekly Cost Capacity (USD)',
+    btnResetLimits: 'Reset Defaults',
+    btnCancel: 'Cancel',
+    btnSaveLimits: 'Save Capacities',
+    toastLimitsSaved: 'Saved local pool capacities',
+    toastLimitsReset: 'Reset pool capacities to defaults',
+    toastCalibrationApplied: 'Synced quota snapshot with Antigravity',
+    toastCalibrationCleared: 'Cleared calibration; using live local estimates',
+    toastLimitsMetricSwitched: ({ metric }) => `Switched limit tracking metric to ${metric}`,
+    toastInvalidLimit: 'Please enter valid positive numbers for all capacity fields',
+    toastInvalidCalibration: 'Please enter a valid remaining % (0–100) for at least one window',
   },
   'zh-TW': {
     docTitle: 'Antigravity 模型用量監控儀表板',
@@ -1634,6 +2307,67 @@ const I18N = {
     toastActionErr: ({ msg }) => `操作失敗：${msg}`,
     toastFallbackPreview: '無法連線至 MCP 宿主，已切換獨立預覽模式',
     toastLangSwitched: '已切換介面語言為繁體中文',
+    limitsSectionTitle: '用量限額',
+    limitsScopeLiveOnly: '僅即時用量',
+    limitsModeCalibrated: '已與 Antigravity 校準',
+    limitsModeEstimate: '本地即時估算',
+    limitMetricTokens: 'Tokens',
+    limitMetricRequests: '請求次數',
+    limitMetricCost: '費用',
+    limitMetricCostUsd: '費用 (USD)',
+    btnCalibrateLimits: '同步校準',
+    btnCalibrateLimitsTitle: '填入 Antigravity 原生 Usage 視窗的剩餘 % 與重置倒數進行校準',
+    btnConfigureLimits: '容量設定',
+    btnConfigureLimitsTitle: '設定各模型池的本地預估容量門檻',
+    poolGeminiTitle: 'Gemini 模型',
+    poolClaudeGptTitle: 'Claude 與 GPT 模型',
+    poolTagCalibrated: '已校準',
+    poolTagLiveEst: '即時估算',
+    limitWeekRowLabel: '每週限額 (Weekly)',
+    limit5hRowLabel: '5 小時限額 (5h)',
+    limitLeftFmt: ({ pct }) => `剩餘 ${pct}%`,
+    limitResetInFmt: ({ time }) => `${time}後重置`,
+    limitResetReady: '目前額度全滿',
+    limitResetAtTooltip: ({ ts }) => `預計於 ${ts} 重置`,
+    limitResettingNow: '即將重置',
+    limitRowMetaFmt: ({ reqs, tok, cost }) => `${reqs} 次 · ${tok} tok · ${cost}`,
+    limitRowMetaIdle: '此視窗內尚無即時呼叫',
+    poolFooterCalibrated: ({ ago, delta }) =>
+      delta > 0 ? `${ago}校準 · 校準後新增 ${delta} 次即時呼叫` : `${ago}校準`,
+    poolFooterUncalibrated: '純本地即時估算 · 點擊「同步校準」對齊 Antigravity',
+    agoJustNow: '剛剛',
+    agoMins: ({ m }) => `${m} 分鐘前`,
+    agoHours: ({ h }) => `${h} 小時前`,
+    agoDays: ({ d }) => `${d} 天前`,
+    limitsModalTitle: '同步校準與用量限額設定',
+    tabCalibrate: '同步 Antigravity 快照',
+    tabCapacities: '本地容量門檻',
+    calibModalDesc:
+      '填入 Antigravity 原生 Usage 彈窗顯示的剩餘百分比與重置倒數。後續即時呼叫會自動扣減剩餘額度，倒數歸零時亦會自動重置為 100%。',
+    calibLeftPctLabel: '剩餘 %',
+    calibDaysLabel: '天',
+    calibHoursLabel: '小時',
+    calibMinsLabel: '分',
+    btnClearCalibration: '清除校準',
+    btnApplyCalibration: '套用校準',
+    limitsModalDesc: '設定各模型池在未校準或推算增量消耗時所使用的本地容量基準。',
+    limitsPrimaryMetricLabel: '主要限額計量單位',
+    limitField5hTokens: '5 小時 Token 容量',
+    limitFieldWeekTokens: '每週 Token 容量',
+    limitField5hRequests: '5 小時請求容量',
+    limitFieldWeekRequests: '每週請求容量',
+    limitField5hCost: '5 小時費用容量 (USD)',
+    limitFieldWeekCost: '每週費用容量 (USD)',
+    btnResetLimits: '重設預設值',
+    btnCancel: '取消',
+    btnSaveLimits: '儲存容量',
+    toastLimitsSaved: '已儲存各模型池本地容量門檻',
+    toastLimitsReset: '已重設為預設容量門檻',
+    toastCalibrationApplied: '已同步 Antigravity 限額快照',
+    toastCalibrationCleared: '已清除校準，回復本地即時估算',
+    toastLimitsMetricSwitched: ({ metric }) => `已切換限額追蹤指標為 ${metric}`,
+    toastInvalidLimit: '請為所有容量欄位輸入大於 0 的有效數值',
+    toastInvalidCalibration: '請至少輸入一組有效的剩餘百分比（0–100）',
   },
 };
 
@@ -1739,6 +2473,31 @@ function fmtTimestamp(ms) {
   const d = new Date(ms);
   const pad = (x) => String(x).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function fmtResetCountdown(ms) {
+  const safeMs = Math.max(0, Number(ms) || 0);
+  const totalMinutes = Math.ceil(safeMs / 60_000);
+  if (totalMinutes <= 0) return t('limitResettingNow');
+
+  const days = Math.floor(totalMinutes / (24 * 60));
+  const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+  const mins = totalMinutes % 60;
+
+  if (state.lang === 'zh-TW') {
+    if (days > 0) return hours > 0 ? `${days} 天 ${hours} 小時` : `${days} 天`;
+    if (hours > 0) return mins > 0 ? `${hours} 小時 ${mins} 分` : `${hours} 小時`;
+    return `${mins} 分鐘`;
+  }
+  if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  if (hours > 0) return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+  return `${mins}m`;
+}
+
+function fmtLimitValue(metric, value, compact = false) {
+  if (metric === 'cost') return `$${Number(value || 0).toFixed(2)}`;
+  if (metric === 'requests') return fmtNum(value);
+  return compact ? fmtCompact(value) : fmtNum(value);
 }
 
 function escapeHtml(str) {
@@ -1865,6 +2624,7 @@ function renderAll(payload) {
 
   renderHeaderMeta(payload.meta);
   renderModelChips(payload.availableModels || []);
+  renderQuotaLimits(payload.limits);
   renderSummaryCards(payload.summary, payload.meta);
   renderCharts(payload);
   renderBreakdownTable(payload.modelBreakdown || []);
@@ -1920,6 +2680,110 @@ function renderDelta(elId, pct, invertGood = false) {
   el.classList.remove('up', 'down');
   if (val > 0) el.classList.add(invertGood ? 'down' : 'up');
   else if (val < 0) el.classList.add(invertGood ? 'up' : 'down');
+}
+
+const RING_CIRCUMFERENCE = 2 * Math.PI * 10.5; // r=10.5 -> ~65.973
+
+function fmtRelativeAgo(tsMs) {
+  if (!tsMs) return t('agoJustNow');
+  const diffMin = Math.floor(Math.max(0, Date.now() - tsMs) / 60_000);
+  if (diffMin < 1) return t('agoJustNow');
+  if (diffMin < 60) return t('agoMins', { m: diffMin });
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return t('agoHours', { h: diffHr });
+  return t('agoDays', { d: Math.floor(diffHr / 24) });
+}
+
+function fmtLeftPctDisplay(leftPct) {
+  const n = Number(leftPct ?? 100);
+  const rounded = Math.abs(n - Math.round(n)) < 0.05 ? Math.round(n) : Number(n.toFixed(1));
+  return t('limitLeftFmt', { pct: rounded });
+}
+
+function renderPoolWindowRow(prefix, win) {
+  if (!win) return;
+  const status = win.status || 'ok';
+  const leftPct = Math.min(100, Math.max(0, Number(win.leftPct ?? 100)));
+
+  const leftEl = document.getElementById(`${prefix}Left`);
+  leftEl.textContent = fmtLeftPctDisplay(leftPct);
+  leftEl.className = `quota-left-text status-${status}`;
+
+  const ringEl = document.getElementById(`${prefix}Ring`);
+  const dashOffset = RING_CIRCUMFERENCE * (1 - leftPct / 100);
+  ringEl.setAttribute('stroke-dasharray', RING_CIRCUMFERENCE.toFixed(2));
+  ringEl.setAttribute('stroke-dashoffset', dashOffset.toFixed(2));
+  ringEl.setAttribute('class', `quota-ring-fg status-${status}`);
+
+  const resetEl = document.getElementById(`${prefix}Reset`);
+  if (win.resetsAtMs) {
+    resetEl.textContent = t('limitResetInFmt', { time: fmtResetCountdown(win.resetInMs) });
+    resetEl.title = t('limitResetAtTooltip', { ts: fmtTimestamp(win.resetsAtMs) });
+  } else {
+    resetEl.textContent = t('limitResetReady');
+    resetEl.removeAttribute('title');
+  }
+
+  const metaEl = document.getElementById(`${prefix}Meta`);
+  if (win.requests > 0) {
+    metaEl.textContent = t('limitRowMetaFmt', {
+      reqs: fmtNum(win.requests),
+      tok: fmtCompact(win.totalTokens),
+      cost: fmtCost(win.estimatedCostUsd),
+    });
+  } else {
+    metaEl.textContent = t('limitRowMetaIdle');
+  }
+}
+
+function renderPoolCard(poolKey, prefix, pool) {
+  if (!pool) return;
+  renderPoolWindowRow(`${prefix}Week`, pool.weekly);
+  renderPoolWindowRow(`${prefix}5h`, pool.fiveHour);
+
+  const isCalib = Boolean(pool.weekly?.calibrated || pool.fiveHour?.calibrated);
+  const tagEl = document.getElementById(`${prefix}PoolTag`);
+  tagEl.textContent = isCalib ? t('poolTagCalibrated') : t('poolTagLiveEst');
+  tagEl.classList.toggle('calibrated', isCalib);
+
+  const footerEl = document.getElementById(`${prefix}PoolFooter`);
+  const latestCalibAt = Math.max(pool.weekly?.calibratedAtMs || 0, pool.fiveHour?.calibratedAtMs || 0);
+  const deltaReqs = Math.max(pool.weekly?.deltaRequests || 0, pool.fiveHour?.deltaRequests || 0);
+
+  const leftNote = isCalib
+    ? t('poolFooterCalibrated', { ago: fmtRelativeAgo(latestCalibAt), delta: fmtNum(deltaReqs) })
+    : t('poolFooterUncalibrated');
+
+  const topModels = (pool.weekly?.topModels || []).slice(0, 2);
+  const pillsHtml = topModels
+    .map(
+      (m) => `
+      <span class="limit-model-pill" title="${escapeHtml(m.modelName)} · ${fmtNum(m.totalTokens)} tokens">
+        <span class="chip-dot" style="background:${escapeHtml(m.color)}"></span>
+        <span>${escapeHtml(m.modelName)}</span>
+      </span>
+    `
+    )
+    .join('');
+
+  footerEl.innerHTML = `<span>${escapeHtml(leftNote)}</span><span style="display:inline-flex;gap:5px;flex-wrap:wrap;">${pillsHtml}</span>`;
+}
+
+function renderQuotaLimits(limits) {
+  if (!limits?.pools) return;
+  const activeMetric = limits.metric || 'tokens';
+  document.querySelectorAll('#limitMetricSeg .seg-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.limitMetric === activeMetric);
+  });
+
+  const calibBadge = document.getElementById('limitsCalibBadge');
+  if (calibBadge) {
+    calibBadge.textContent = limits.anyCalibrated ? t('limitsModeCalibrated') : t('limitsModeEstimate');
+    calibBadge.className = limits.anyCalibrated ? 'badge badge-success' : 'badge badge-mock';
+  }
+
+  renderPoolCard('gemini', 'gemini', limits.pools.gemini);
+  renderPoolCard('claudeGpt', 'claudeGpt', limits.pools.claudeGpt);
 }
 
 function renderSummaryCards(summary, meta) {
@@ -2402,6 +3266,87 @@ async function handleExport(format) {
 }
 
 // ---------------- Modals & Event Wiring ----------------
+function switchLimitsModalTab(tabName) {
+  const isCalib = tabName !== 'capacities';
+  document.querySelectorAll('#limitsModalTabs .seg-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.modalTab === (isCalib ? 'calibrate' : 'capacities'));
+  });
+  document.getElementById('panelTabCalibrate').style.display = isCalib ? 'flex' : 'none';
+  document.getElementById('panelTabCapacities').style.display = isCalib ? 'none' : 'flex';
+}
+
+function splitMsToDHM(ms) {
+  const totalMin = Math.max(0, Math.round((Number(ms) || 0) / 60_000));
+  const days = Math.floor(totalMin / (24 * 60));
+  const hours = Math.floor((totalMin % (24 * 60)) / 60);
+  const mins = totalMin % 60;
+  return { days, hours, mins };
+}
+
+function openLimitsModal(defaultTab = 'calibrate') {
+  const limits = state.data?.limits;
+  const pools = limits?.pools;
+  const cfg = limits?.config || {
+    metric: 'tokens',
+    pools: {
+      gemini: {
+        fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+        weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+      },
+      claudeGpt: {
+        fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+        weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+      },
+    },
+  };
+
+  // Populate Calibration Tab from current live values
+  const gWk = pools?.gemini?.weekly;
+  const g5h = pools?.gemini?.fiveHour;
+  const cWk = pools?.claudeGpt?.weekly;
+  const c5h = pools?.claudeGpt?.fiveHour;
+
+  const gWkT = splitMsToDHM(gWk?.resetInMs);
+  const g5hT = splitMsToDHM(g5h?.resetInMs);
+  const cWkT = splitMsToDHM(cWk?.resetInMs);
+  const c5hT = splitMsToDHM(c5h?.resetInMs);
+
+  document.getElementById('calibGeminiWeekPct').value = gWk ? Math.round(gWk.leftPct) : 100;
+  document.getElementById('calibGeminiWeekDays').value = gWk?.resetsAtMs ? gWkT.days : 0;
+  document.getElementById('calibGeminiWeekHours').value = gWk?.resetsAtMs ? gWkT.hours : 0;
+
+  document.getElementById('calibGemini5hPct').value = g5h ? Math.round(g5h.leftPct) : 100;
+  document.getElementById('calibGemini5hHours').value = g5h?.resetsAtMs ? g5hT.hours : 0;
+  document.getElementById('calibGemini5hMins').value = g5h?.resetsAtMs ? g5hT.mins : 0;
+
+  document.getElementById('calibClaudeWeekPct').value = cWk ? Math.round(cWk.leftPct) : 100;
+  document.getElementById('calibClaudeWeekDays').value = cWk?.resetsAtMs ? cWkT.days : 0;
+  document.getElementById('calibClaudeWeekHours').value = cWk?.resetsAtMs ? cWkT.hours : 0;
+
+  document.getElementById('calibClaude5hPct').value = c5h ? Math.round(c5h.leftPct) : 100;
+  document.getElementById('calibClaude5hHours').value = c5h?.resetsAtMs ? c5hT.hours : 0;
+  document.getElementById('calibClaude5hMins').value = c5h?.resetsAtMs ? c5hT.mins : 0;
+
+  // Populate Capacities Tab
+  document.getElementById('selectLimitMetric').value = cfg.metric || 'tokens';
+  document.getElementById('inputGemini5hTokens').value = cfg.pools?.gemini?.fiveHour?.tokens ?? 1500000;
+  document.getElementById('inputGeminiWeekTokens').value = cfg.pools?.gemini?.weekly?.tokens ?? 12000000;
+  document.getElementById('inputGemini5hRequests').value = cfg.pools?.gemini?.fiveHour?.requests ?? 120;
+  document.getElementById('inputGeminiWeekRequests').value = cfg.pools?.gemini?.weekly?.requests ?? 900;
+  document.getElementById('inputGemini5hCost').value = cfg.pools?.gemini?.fiveHour?.costUsd ?? 15;
+  document.getElementById('inputGeminiWeekCost').value = cfg.pools?.gemini?.weekly?.costUsd ?? 100;
+
+  document.getElementById('inputClaude5hTokens').value = cfg.pools?.claudeGpt?.fiveHour?.tokens ?? 800000;
+  document.getElementById('inputClaudeWeekTokens').value = cfg.pools?.claudeGpt?.weekly?.tokens ?? 6000000;
+  document.getElementById('inputClaude5hRequests').value = cfg.pools?.claudeGpt?.fiveHour?.requests ?? 60;
+  document.getElementById('inputClaudeWeekRequests').value = cfg.pools?.claudeGpt?.weekly?.requests ?? 450;
+  document.getElementById('inputClaude5hCost').value = cfg.pools?.claudeGpt?.fiveHour?.costUsd ?? 15;
+  document.getElementById('inputClaudeWeekCost').value = cfg.pools?.claudeGpt?.weekly?.costUsd ?? 100;
+
+  switchLimitsModalTab(defaultTab);
+  document.getElementById('limitsModal').classList.add('open');
+}
+
 async function openManageModal() {
   document.getElementById('manageModal').classList.add('open');
   try {
@@ -2588,6 +3533,143 @@ function bindEvents() {
   document.getElementById('btnExportCsv').addEventListener('click', () => handleExport('csv'));
   document.getElementById('btnExportJson').addEventListener('click', () => handleExport('json'));
 
+  // Quota Limits Metric Switcher, Calibration & Capacities Modal
+  document.getElementById('limitMetricSeg').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-limit-metric]');
+    if (!btn) return;
+    const nextMetric = btn.dataset.limitMetric;
+    if (!nextMetric || nextMetric === state.data?.limits?.metric) return;
+    try {
+      await callAppTool('set_usage_limits', { metric: nextMetric });
+      const metricLabelMap = {
+        tokens: t('limitMetricTokens'),
+        requests: t('limitMetricRequests'),
+        cost: t('limitMetricCostUsd'),
+      };
+      showToast(t('toastLimitsMetricSwitched', { metric: metricLabelMap[nextMetric] || nextMetric }));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnCalibrateLimits').addEventListener('click', () => openLimitsModal('calibrate'));
+  document.getElementById('btnConfigureLimits').addEventListener('click', () => openLimitsModal('capacities'));
+
+  document.getElementById('limitsModalTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-modal-tab]');
+    if (btn) switchLimitsModalTab(btn.dataset.modalTab);
+  });
+
+  const closeLimitsModal = () => document.getElementById('limitsModal').classList.remove('open');
+  document.getElementById('btnCloseLimitsModal').addEventListener('click', closeLimitsModal);
+  document.getElementById('btnCancelLimits').addEventListener('click', closeLimitsModal);
+  document.getElementById('btnCancelCalibration').addEventListener('click', closeLimitsModal);
+
+  const readOptNum = (id) => {
+    const raw = document.getElementById(id).value;
+    if (raw === '' || raw === null || raw === undefined) return undefined;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : undefined;
+  };
+
+  document.getElementById('btnApplyCalibration').addEventListener('click', async () => {
+    const payload = {
+      geminiWeeklyLeftPct: readOptNum('calibGeminiWeekPct'),
+      geminiWeeklyResetDays: readOptNum('calibGeminiWeekDays') ?? 0,
+      geminiWeeklyResetHours: readOptNum('calibGeminiWeekHours') ?? 0,
+      gemini5hLeftPct: readOptNum('calibGemini5hPct'),
+      gemini5hResetHours: readOptNum('calibGemini5hHours') ?? 0,
+      gemini5hResetMinutes: readOptNum('calibGemini5hMins') ?? 0,
+      claudeGptWeeklyLeftPct: readOptNum('calibClaudeWeekPct'),
+      claudeGptWeeklyResetDays: readOptNum('calibClaudeWeekDays') ?? 0,
+      claudeGptWeeklyResetHours: readOptNum('calibClaudeWeekHours') ?? 0,
+      claudeGpt5hLeftPct: readOptNum('calibClaude5hPct'),
+      claudeGpt5hResetHours: readOptNum('calibClaude5hHours') ?? 0,
+      claudeGpt5hResetMinutes: readOptNum('calibClaude5hMins') ?? 0,
+    };
+
+    const pctFields = [
+      payload.geminiWeeklyLeftPct,
+      payload.gemini5hLeftPct,
+      payload.claudeGptWeeklyLeftPct,
+      payload.claudeGpt5hLeftPct,
+    ];
+    const hasAnyValid = pctFields.some((v) => v !== undefined && v >= 0 && v <= 100);
+    const hasInvalid = pctFields.some((v) => v !== undefined && (v < 0 || v > 100));
+    if (!hasAnyValid || hasInvalid) {
+      showToast(t('toastInvalidCalibration'));
+      return;
+    }
+
+    try {
+      await callAppTool('calibrate_usage_limits', payload);
+      closeLimitsModal();
+      showToast(t('toastCalibrationApplied'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnClearCalibration').addEventListener('click', async () => {
+    try {
+      await callAppTool('calibrate_usage_limits', { clearCalibration: true });
+      closeLimitsModal();
+      showToast(t('toastCalibrationCleared'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnSaveLimits').addEventListener('click', async () => {
+    const metric = document.getElementById('selectLimitMetric').value;
+    const args = {
+      metric,
+      geminiFiveHourTokens: Number(document.getElementById('inputGemini5hTokens').value),
+      geminiWeeklyTokens: Number(document.getElementById('inputGeminiWeekTokens').value),
+      geminiFiveHourRequests: Number(document.getElementById('inputGemini5hRequests').value),
+      geminiWeeklyRequests: Number(document.getElementById('inputGeminiWeekRequests').value),
+      geminiFiveHourCostUsd: Number(document.getElementById('inputGemini5hCost').value),
+      geminiWeeklyCostUsd: Number(document.getElementById('inputGeminiWeekCost').value),
+      claudeGptFiveHourTokens: Number(document.getElementById('inputClaude5hTokens').value),
+      claudeGptWeeklyTokens: Number(document.getElementById('inputClaudeWeekTokens').value),
+      claudeGptFiveHourRequests: Number(document.getElementById('inputClaude5hRequests').value),
+      claudeGptWeeklyRequests: Number(document.getElementById('inputClaudeWeekRequests').value),
+      claudeGptFiveHourCostUsd: Number(document.getElementById('inputClaude5hCost').value),
+      claudeGptWeeklyCostUsd: Number(document.getElementById('inputClaudeWeekCost').value),
+    };
+
+    const nums = Object.entries(args)
+      .filter(([k]) => k !== 'metric')
+      .map(([, v]) => v);
+    if (!nums.every((n) => Number.isFinite(n) && n > 0)) {
+      showToast(t('toastInvalidLimit'));
+      return;
+    }
+
+    try {
+      await callAppTool('set_usage_limits', args);
+      closeLimitsModal();
+      showToast(t('toastLimitsSaved'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
+  document.getElementById('btnResetLimits').addEventListener('click', async () => {
+    try {
+      await callAppTool('set_usage_limits', { resetDefaults: true });
+      closeLimitsModal();
+      showToast(t('toastLimitsReset'));
+      await fetchDashboardData();
+    } catch (err) {
+      showToast(t('toastActionErr', { msg: err.message || err }));
+    }
+  });
+
   // Modals
   document.getElementById('btnManageData').addEventListener('click', openManageModal);
   document.getElementById('btnCloseModal').addEventListener('click', () => {
@@ -2634,6 +3716,104 @@ function bindEvents() {
 
 // ---------------- Standalone Browser Preview Fallback ----------------
 let standaloneEvents = null;
+let standaloneLimitConfig = {
+  metric: 'tokens',
+  pools: {
+    gemini: {
+      fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+      weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+    },
+    claudeGpt: {
+      fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+      weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+    },
+  },
+};
+let standaloneCalibration = {
+  gemini: { weekly: null, fiveHour: null },
+  claudeGpt: { weekly: null, fiveHour: null },
+};
+
+function computeStandaloneLimits(events, args, now) {
+  const MS_5H = 5 * 3600_000;
+  const MS_WEEK = 7 * 86400_000;
+  // Live-only just like the real server
+  const liveWeek = events.filter((e) => e.source !== 'mock' && e.timestamp >= now - MS_WEEK && e.timestamp <= now);
+
+  const classify = (e) => (/google|gemini/i.test(`${e.provider} ${e.modelId}`) ? 'gemini' : 'claudeGpt');
+
+  const buildWin = (list, windowMs, capCfg, calib) => {
+    const metric = standaloneLimitConfig.metric;
+    const totalTokens = list.reduce((s, e) => s + e.totalTokens, 0);
+    const requests = list.length;
+    const cost = Number(list.reduce((s, e) => s + e.estimatedCostUsd, 0).toFixed(4));
+    const used = metric === 'requests' ? requests : metric === 'cost' ? cost : totalTokens;
+    const limit = metric === 'requests' ? capCfg.requests : metric === 'cost' ? capCfg.costUsd : capCfg.tokens;
+    let leftPct = limit > 0 ? Number(Math.max(0, 100 - (used / limit) * 100).toFixed(1)) : 100;
+    let resetsAtMs = list.length ? Math.min(...list.map((e) => e.timestamp)) + windowMs : null;
+    let calibrated = false;
+    let calibratedAtMs = null;
+
+    if (calib && Number.isFinite(calib.leftPct)) {
+      calibrated = true;
+      calibratedAtMs = calib.calibratedAtMs;
+      leftPct = calib.leftPct;
+      resetsAtMs = calib.resetsAtMs || resetsAtMs;
+    }
+
+    const status = leftPct <= 0 ? 'exceeded' : leftPct <= 10 ? 'critical' : leftPct <= 30 ? 'warning' : 'ok';
+    return {
+      windowMs,
+      metric,
+      calibrated,
+      calibratedAtMs,
+      deltaRequests: 0,
+      leftPct,
+      usedPct: Number((100 - leftPct).toFixed(1)),
+      status,
+      requests,
+      totalTokens,
+      estimatedCostUsd: cost,
+      resetsAtMs,
+      resetInMs: resetsAtMs ? Math.max(0, resetsAtMs - now) : 0,
+      topModels: [],
+    };
+  };
+
+  const gWeek = liveWeek.filter((e) => classify(e) === 'gemini');
+  const g5h = gWeek.filter((e) => e.timestamp >= now - MS_5H);
+  const cWeek = liveWeek.filter((e) => classify(e) === 'claudeGpt');
+  const c5h = cWeek.filter((e) => e.timestamp >= now - MS_5H);
+
+  const pools = {
+    gemini: {
+      id: 'gemini',
+      name: 'Gemini Models',
+      weekly: buildWin(gWeek, MS_WEEK, standaloneLimitConfig.pools.gemini.weekly, standaloneCalibration.gemini.weekly),
+      fiveHour: buildWin(g5h, MS_5H, standaloneLimitConfig.pools.gemini.fiveHour, standaloneCalibration.gemini.fiveHour),
+    },
+    claudeGpt: {
+      id: 'claudeGpt',
+      name: 'Claude and GPT models',
+      weekly: buildWin(cWeek, MS_WEEK, standaloneLimitConfig.pools.claudeGpt.weekly, standaloneCalibration.claudeGpt.weekly),
+      fiveHour: buildWin(c5h, MS_5H, standaloneLimitConfig.pools.claudeGpt.fiveHour, standaloneCalibration.claudeGpt.fiveHour),
+    },
+  };
+
+  return {
+    metric: standaloneLimitConfig.metric,
+    source: 'live',
+    anyCalibrated: Boolean(
+      pools.gemini.weekly.calibrated ||
+        pools.gemini.fiveHour.calibrated ||
+        pools.claudeGpt.weekly.calibrated ||
+        pools.claudeGpt.fiveHour.calibrated
+    ),
+    config: standaloneLimitConfig,
+    calibration: standaloneCalibration,
+    pools,
+  };
+}
 
 function ensureStandaloneEvents() {
   if (standaloneEvents) return standaloneEvents;
@@ -2686,6 +3866,81 @@ function runStandaloneTool(name, args) {
   const events = ensureStandaloneEvents();
   if (name === 'app_set_language') {
     return { ok: true, language: args.language };
+  }
+  if (name === 'set_usage_limits') {
+    if (args.resetDefaults) {
+      standaloneLimitConfig = {
+        metric: 'tokens',
+        pools: {
+          gemini: {
+            fiveHour: { tokens: 1500000, requests: 120, costUsd: 15 },
+            weekly: { tokens: 12000000, requests: 900, costUsd: 100 },
+          },
+          claudeGpt: {
+            fiveHour: { tokens: 800000, requests: 60, costUsd: 15 },
+            weekly: { tokens: 6000000, requests: 450, costUsd: 100 },
+          },
+        },
+      };
+    } else {
+      if (args.metric) standaloneLimitConfig.metric = args.metric;
+      if (args.geminiFiveHourTokens) standaloneLimitConfig.pools.gemini.fiveHour.tokens = Number(args.geminiFiveHourTokens);
+      if (args.geminiWeeklyTokens) standaloneLimitConfig.pools.gemini.weekly.tokens = Number(args.geminiWeeklyTokens);
+      if (args.geminiFiveHourRequests) standaloneLimitConfig.pools.gemini.fiveHour.requests = Number(args.geminiFiveHourRequests);
+      if (args.geminiWeeklyRequests) standaloneLimitConfig.pools.gemini.weekly.requests = Number(args.geminiWeeklyRequests);
+      if (args.geminiFiveHourCostUsd) standaloneLimitConfig.pools.gemini.fiveHour.costUsd = Number(args.geminiFiveHourCostUsd);
+      if (args.geminiWeeklyCostUsd) standaloneLimitConfig.pools.gemini.weekly.costUsd = Number(args.geminiWeeklyCostUsd);
+      if (args.claudeGptFiveHourTokens) standaloneLimitConfig.pools.claudeGpt.fiveHour.tokens = Number(args.claudeGptFiveHourTokens);
+      if (args.claudeGptWeeklyTokens) standaloneLimitConfig.pools.claudeGpt.weekly.tokens = Number(args.claudeGptWeeklyTokens);
+      if (args.claudeGptFiveHourRequests) standaloneLimitConfig.pools.claudeGpt.fiveHour.requests = Number(args.claudeGptFiveHourRequests);
+      if (args.claudeGptWeeklyRequests) standaloneLimitConfig.pools.claudeGpt.weekly.requests = Number(args.claudeGptWeeklyRequests);
+      if (args.claudeGptFiveHourCostUsd) standaloneLimitConfig.pools.claudeGpt.fiveHour.costUsd = Number(args.claudeGptFiveHourCostUsd);
+      if (args.claudeGptWeeklyCostUsd) standaloneLimitConfig.pools.claudeGpt.weekly.costUsd = Number(args.claudeGptWeeklyCostUsd);
+    }
+    return { ok: true, config: standaloneLimitConfig, limits: computeStandaloneLimits(events, {}, Date.now()) };
+  }
+  if (name === 'calibrate_usage_limits') {
+    const now = Date.now();
+    if (args.clearCalibration) {
+      standaloneCalibration = {
+        gemini: { weekly: null, fiveHour: null },
+        claudeGpt: { weekly: null, fiveHour: null },
+      };
+    } else {
+      const mkReset = (d = 0, h = 0, m = 0) => {
+        const ms = (d * 24 * 60 + h * 60 + m) * 60_000;
+        return ms > 0 ? now + ms : null;
+      };
+      if (args.geminiWeeklyLeftPct !== undefined) {
+        standaloneCalibration.gemini.weekly = {
+          leftPct: Number(args.geminiWeeklyLeftPct),
+          resetsAtMs: mkReset(args.geminiWeeklyResetDays, args.geminiWeeklyResetHours, args.geminiWeeklyResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.gemini5hLeftPct !== undefined) {
+        standaloneCalibration.gemini.fiveHour = {
+          leftPct: Number(args.gemini5hLeftPct),
+          resetsAtMs: mkReset(0, args.gemini5hResetHours, args.gemini5hResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.claudeGptWeeklyLeftPct !== undefined) {
+        standaloneCalibration.claudeGpt.weekly = {
+          leftPct: Number(args.claudeGptWeeklyLeftPct),
+          resetsAtMs: mkReset(args.claudeGptWeeklyResetDays, args.claudeGptWeeklyResetHours, args.claudeGptWeeklyResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+      if (args.claudeGpt5hLeftPct !== undefined) {
+        standaloneCalibration.claudeGpt.fiveHour = {
+          leftPct: Number(args.claudeGpt5hLeftPct),
+          resetsAtMs: mkReset(0, args.claudeGpt5hResetHours, args.claudeGpt5hResetMinutes),
+          calibratedAtMs: now,
+        };
+      }
+    }
+    return { ok: true, calibration: standaloneCalibration, limits: computeStandaloneLimits(events, {}, now) };
   }
   if (name === 'app_get_pricing_catalog') {
     return {
@@ -2779,6 +4034,7 @@ function runStandaloneTool(name, args) {
       activeModelsCount: breakdown.length,
       deltas: { totalRequestsPct: 12.4, totalTokensPct: 8.6, estimatedCostPct: 5.2, avgLatencyPct: -4.1 },
     },
+    limits: computeStandaloneLimits(events, args, now),
     availableModels: breakdown,
     modelBreakdown: breakdown,
     trend: {

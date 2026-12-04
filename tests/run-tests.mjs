@@ -23,6 +23,7 @@ import { UsageStore } from '../src/core/storage.mjs';
 import { UsageLoggerMiddleware, estimateTokensFromText } from '../src/core/middleware.mjs';
 import { generateMockUsageEvents, ensureMockDataSeeded } from '../src/core/mock-data.mjs';
 import { computeDashboardPayload, getExportRows, serializeToCsv, serializeToJson } from '../src/core/analytics.mjs';
+import { computeUsageLimits, getLimitConfig, saveLimitConfig, saveLimitCalibration, formatResetCountdown, MS_5H, MS_WEEK } from '../src/core/limits.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -179,6 +180,132 @@ async function runAll() {
     }
   });
 
+  await test('雙模型池（Gemini / Claude & GPT）5 小時與每週限額：僅計 Live、快照校準、增量扣減與過期自動重置', () => {
+    const dir = makeTempDir('mud-limits-');
+    const store = new UsageStore(dir);
+    try {
+      const nowMs = Date.parse('2026-12-04T12:00:00.000Z');
+      const hour = 60 * 60 * 1000;
+      const day = 24 * hour;
+
+      // 寫入 live 與 mock 事件：mock 事件不應污染任何模型池的限額計算
+      store.insertBatch([
+        {
+          id: 'live_gem_1',
+          timestamp: nowMs - 2 * hour,
+          modelId: 'gemini-4-neon-high',
+          inputTokens: 200_000,
+          outputTokens: 100_000,
+          estimatedCostUsd: 1.5,
+          source: 'live',
+        },
+        {
+          id: 'live_gem_2',
+          timestamp: nowMs - 2 * day,
+          modelId: 'gemini-3-pro',
+          inputTokens: 500_000,
+          outputTokens: 100_000,
+          estimatedCostUsd: 2.0,
+          source: 'live',
+        },
+        {
+          id: 'mock_claude_should_ignore',
+          timestamp: nowMs - 1 * hour,
+          modelId: 'claude-sonnet-4.5',
+          inputTokens: 900_000,
+          outputTokens: 100_000,
+          estimatedCostUsd: 12.0,
+          source: 'mock',
+        },
+        {
+          id: 'live_old_gem_ignored',
+          timestamp: nowMs - 8 * day,
+          modelId: 'gemini-3-pro',
+          inputTokens: 5_000_000,
+          outputTokens: 1_000_000,
+          estimatedCostUsd: 25.0,
+          source: 'live',
+        },
+      ]);
+
+      // 1) 未校準狀態：Claude & GPT 應忽略 mock 資料並維持 100% left；Gemini 僅計入 live 事件
+      const liveEst = computeUsageLimits(store, { nowMs });
+      assert.equal(liveEst.source, 'live');
+      assert.equal(liveEst.anyCalibrated, false);
+      assert.equal(liveEst.pools.claudeGpt.weekly.leftPct, 100);
+      assert.equal(liveEst.pools.claudeGpt.fiveHour.leftPct, 100);
+      assert.equal(liveEst.pools.claudeGpt.weekly.requests, 0);
+
+      assert.equal(liveEst.pools.gemini.fiveHour.totalTokens, 300_000);
+      assert.equal(liveEst.pools.gemini.fiveHour.leftPct, 80); // 300k / 1.5M = 20% used -> 80% left
+      assert.equal(liveEst.pools.gemini.weekly.totalTokens, 900_000);
+      assert.equal(liveEst.pools.gemini.fiveHour.resetsAtMs, nowMs - 2 * hour + MS_5H);
+      assert.equal(liveEst.pools.gemini.weekly.resetsAtMs, nowMs - 2 * day + MS_WEEK);
+
+      // 2) 套用 Antigravity 校準快照（例如 Gemini Weekly 72% left / 5d 18h，5h 80% left / 51m）
+      saveLimitCalibration(
+        store,
+        {
+          geminiWeeklyLeftPct: 72,
+          geminiWeeklyResetDays: 5,
+          geminiWeeklyResetHours: 18,
+          gemini5hLeftPct: 80,
+          gemini5hResetHours: 0,
+          gemini5hResetMinutes: 51,
+          claudeGptWeeklyLeftPct: 100,
+          claudeGpt5hLeftPct: 100,
+        },
+        nowMs
+      );
+
+      const calibrated = computeUsageLimits(store, { nowMs });
+      assert.equal(calibrated.anyCalibrated, true);
+      assert.equal(calibrated.pools.gemini.weekly.calibrated, true);
+      assert.equal(calibrated.pools.gemini.weekly.leftPct, 72);
+      assert.equal(formatResetCountdown(calibrated.pools.gemini.weekly.resetInMs, 'en'), '5d 18h');
+      assert.equal(calibrated.pools.gemini.fiveHour.leftPct, 80);
+      assert.equal(formatResetCountdown(calibrated.pools.gemini.fiveHour.resetInMs, 'en'), '51m');
+
+      // 3) 校準後新增 live 事件，應平滑扣減剩餘百分比（反推容量：300k / 20% = 1.5M -> 新增 150k 應扣 10% -> 70% left）
+      const laterMs = nowMs + 10 * 60 * 1000;
+      store.insertEvent({
+        id: 'live_gem_post_calib',
+        timestamp: laterMs - 60_000,
+        modelId: 'gemini-4-neon-high',
+        inputTokens: 120_000,
+        outputTokens: 30_000,
+        source: 'live',
+      });
+      const afterPostEvent = computeUsageLimits(store, { nowMs: laterMs });
+      assert.equal(afterPostEvent.pools.gemini.fiveHour.leftPct, 70);
+      assert.equal(afterPostEvent.pools.gemini.fiveHour.deltaRequests, 1);
+      assert.equal(formatResetCountdown(afterPostEvent.pools.gemini.fiveHour.resetInMs, 'en'), '41m');
+
+      // 4) 超過 5h 重置時間後，自動重置為 100% left
+      const afterResetMs = nowMs + 55 * 60 * 1000;
+      const postReset = computeUsageLimits(store, { nowMs: afterResetMs });
+      assert.equal(postReset.pools.gemini.fiveHour.calibrationExpired, true);
+      assert.equal(postReset.pools.gemini.fiveHour.leftPct, 100);
+
+      // 5) 驗證容量儲存與重設
+      const savedCfg = saveLimitConfig(store, {
+        metric: 'requests',
+        geminiFiveHourRequests: 200,
+        claudeGptWeeklyRequests: 300,
+      });
+      assert.equal(savedCfg.metric, 'requests');
+      assert.equal(getLimitConfig(store).pools.gemini.fiveHour.requests, 200);
+      assert.equal(getLimitConfig(store).pools.claudeGpt.weekly.requests, 300);
+
+      const resetCfg = saveLimitConfig(store, { resetDefaults: true });
+      assert.equal(resetCfg.metric, 'tokens');
+      assert.equal(resetCfg.pools.gemini.fiveHour.tokens, 1_500_000);
+    } finally {
+      store.close();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   await test('單檔 UI 建置產物 dist/app.html 結構與內嵌腳本語法檢查', () => {
     const htmlPath = path.join(PLUGIN_ROOT, 'dist', 'app.html');
     assert.ok(fs.existsSync(htmlPath), 'dist/app.html 必須存在');
@@ -190,6 +317,12 @@ async function runAll() {
     assert.ok(html.includes('Model Usage Dashboard'));
     assert.ok(html.includes('模型用量監控儀表板'), '應包含繁體中文切換語系');
     assert.ok(html.includes('data-lang="zh-TW"'), '應包含切換繁體中文按鈕');
+    assert.ok(html.includes('Gemini Models'), '應包含 Gemini Models 池卡片');
+    assert.ok(html.includes('Claude and GPT models'), '應包含 Claude and GPT models 池卡片');
+    assert.ok(html.includes('Weekly limit'), '應包含 Weekly limit 列');
+    assert.ok(html.includes('5h limit'), '應包含 5h limit 列');
+    assert.ok(html.includes('Calibrate'), '應包含同步校準按鈕');
+    assert.ok(html.includes('同步校準'), '應包含繁中同步校準語系');
 
     // 驗證 module script 沒有語法錯誤
     const modMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
@@ -266,6 +399,47 @@ async function runAll() {
       assert.ok(!opened.result.isError);
       assert.ok(opened.result.structuredContent.summary.totalRequests > 0);
       assert.equal(opened.result.structuredContent.meta.language, 'en');
+      assert.ok(opened.result.structuredContent.limits?.pools?.gemini, '應包含 Gemini 模型池限額');
+      assert.ok(opened.result.structuredContent.limits?.pools?.claudeGpt, '應包含 Claude & GPT 模型池限額');
+      // 僅有模擬資料時，Live-only 限額應為 100% left
+      assert.equal(opened.result.structuredContent.limits.pools.claudeGpt.weekly.leftPct, 100);
+      assert.equal(opened.result.structuredContent.limits.pools.claudeGpt.fiveHour.leftPct, 100);
+      assert.ok(opened.result.content[0].text.includes('Gemini Models'), '摘要文字應包含 Gemini Models');
+      assert.ok(opened.result.content[0].text.includes('Claude and GPT models'), '摘要文字應包含 Claude and GPT models');
+
+      // 驗證 calibrate_usage_limits 工具同步 Antigravity 快照
+      const calibratedRpc = await rpc('tools/call', {
+        name: 'calibrate_usage_limits',
+        arguments: {
+          geminiWeeklyLeftPct: 72,
+          geminiWeeklyResetDays: 5,
+          geminiWeeklyResetHours: 18,
+          gemini5hLeftPct: 80,
+          gemini5hResetMinutes: 51,
+        },
+      });
+      assert.ok(!calibratedRpc.result.isError);
+      assert.equal(calibratedRpc.result.structuredContent.limits.pools.gemini.weekly.leftPct, 72);
+      assert.equal(calibratedRpc.result.structuredContent.limits.pools.gemini.fiveHour.leftPct, 80);
+
+      // 驗證 set_usage_limits 工具設定並持久化容量門檻
+      const updatedLimits = await rpc('tools/call', {
+        name: 'set_usage_limits',
+        arguments: {
+          metric: 'requests',
+          geminiFiveHourRequests: 150,
+          claudeGptWeeklyRequests: 350,
+        },
+      });
+      assert.ok(!updatedLimits.result.isError);
+      assert.equal(updatedLimits.result.structuredContent.config.metric, 'requests');
+      assert.equal(updatedLimits.result.structuredContent.config.pools.gemini.fiveHour.requests, 150);
+      assert.equal(updatedLimits.result.structuredContent.config.pools.claudeGpt.weekly.requests, 350);
+
+      const summaryAfterLimit = await rpc('tools/call', { name: 'get_usage_summary', arguments: {} });
+      assert.ok(!summaryAfterLimit.result.isError);
+      assert.equal(summaryAfterLimit.result.structuredContent.limits.metric, 'requests');
+      assert.equal(summaryAfterLimit.result.structuredContent.limits.pools.gemini.weekly.leftPct, 72);
 
       // 切換語系至繁體中文並驗證持久化
       const switched = await rpc('tools/call', { name: 'app_set_language', arguments: { language: 'zh-TW' } });
@@ -295,7 +469,16 @@ async function runAll() {
       const expJson = await rpc('tools/call', { name: 'app_export_usage', arguments: { format: 'json', range: '7d' } });
       assert.ok(fs.existsSync(expJson.result.structuredContent.filePath));
     } finally {
-      child.kill();
+      await new Promise((resolve) => {
+        if (child.exitCode !== null || child.killed) return resolve();
+        child.once('exit', resolve);
+        child.stdin.end();
+        setTimeout(() => {
+          try {
+            child.kill();
+          } catch {}
+        }, 400);
+      });
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
